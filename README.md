@@ -42,7 +42,7 @@ The intended audience is twofold: **hackathon judges** evaluating visual design,
 
 ## Live Demo
 
-**[https://rantau-uk.vercel.app/](https://web-26-virtual-hackathon-rantau-uk.vercel.app/)]([https://rantau-uk.vercel.app/](https://web-26-virtual-hackathon-rantau-uk.vercel.app/))**
+[https://web-26-virtual-hackathon-rantau-uk.vercel.app/](https://web-26-virtual-hackathon-rantau-uk.vercel.app/)
 
 This is the live, deployed version of the project. It is a static site with no backend — everything you see runs entirely in the browser.
 
