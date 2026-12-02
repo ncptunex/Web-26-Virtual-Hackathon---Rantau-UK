@@ -1,0 +1,44 @@
+---
+import { DEMO_LABEL } from '../data/content';
+---
+
+<dialog id="mock-dialog" class="mock" aria-labelledby="mock-title">
+  <form method="dialog" class="box">
+    <p class="demo-note"><i aria-hidden="true"></i>{DEMO_LABEL}</p>
+    <h3 id="mock-title">Demo</h3>
+    <p id="mock-detail" class="detail"></p>
+    <div class="state" data-state="ask">
+      <p>This is a demonstration. Nothing is sent, stored, reserved or bought, and no personal data is collected.</p>
+      <div class="actions">
+        <button type="button" class="btn btn-yellow" id="mock-confirm">Show demo confirmation</button>
+        <button type="submit" class="btn btn-line">Close</button>
+      </div>
+    </div>
+    <div class="state" data-state="done" hidden>
+      <p role="status" id="mock-done">Demo only: nothing was sent, stored, reserved or bought.</p>
+      <div class="actions"><button type="submit" class="btn btn-yellow">Close</button></div>
+    </div>
+  </form>
+</dialog>
+
+<style>
+  .mock {
+    border: 0; padding: 0; background: transparent; color: var(--offwhite);
+    width: min(520px, calc(100vw - 32px)); max-height: calc(100svh - 32px);
+    margin: auto; overflow: visible;
+  }
+  .mock::backdrop { background: rgba(11, 16, 51, 0.82); }
+  .box { background: var(--night); border: 2px solid var(--yellow); border-radius: 2px; padding: 28px; display: grid; gap: 16px; --focus: var(--yellow); }
+  .demo-note { display: flex; align-items: center; gap: 10px; font: 600 0.8125rem/1 var(--display); color: var(--light-soft); }
+  .demo-note i { width: 7px; height: 7px; background: var(--yellow); transform: rotate(45deg); }
+  h3 { font-size: 2rem; color: var(--yellow); }
+  .detail { font: 700 1.1rem/1.35 var(--display); }
+  .detail:empty { display: none; }
+  .state p { color: var(--light-soft); }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
+  .state[hidden] { display: none; }
+  @media (prefers-reduced-motion: no-preference) {
+    .mock[open] .box { animation: pop 0.35s var(--ease); }
+    @keyframes pop { from { opacity: 0; transform: translateY(12px) scale(0.98); } }
+  }
+</style>

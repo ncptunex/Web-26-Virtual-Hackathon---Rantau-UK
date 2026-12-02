@@ -1,0 +1,76 @@
+---
+import { content } from '../data/content';
+const { vision_mission: vm } = content;
+const visionHtml = vm.vision.replace(/, and (every home.*)$/, ', and <em>$1</em>');
+
+// Icons are drawn once here, one stroke weight, keyed by the content's own titles.
+const icons: Record<string, string> = {
+  Connect: '<circle cx="17" cy="24" r="11"/><circle cx="31" cy="24" r="11"/>',
+  Support: '<path d="M24 40C8 28 6 16 14 12C19 10 23 13 24 17C25 13 29 10 34 12C42 16 40 28 24 40Z"/>',
+  Celebrate: '<path d="M24 4L40 22L24 36L8 22Z"/><path d="M24 36V46M24 10V30M11 22H37"/>',
+  'Give back': '<path d="M24 44V24M24 28C24 18 16 14 8 14C8 22 14 28 24 28M24 24C24 14 30 8 40 8C40 18 34 24 24 24"/>',
+};
+---
+
+<section id="vision" class="vision section dark" data-theme="dark" aria-labelledby="vision-title">
+  <i class="thread" aria-hidden="true"></i>
+  <div class="wrap">
+    <h2 id="vision-title" class="v"><span class="sr-only">Vision: </span><span set:html={visionHtml} /></h2>
+    <div class="mission">
+      <h3>Our mission</h3>
+      <p>{vm.mission}</p>
+    </div>
+
+    <ul class="commit">
+      {vm.commitments.map((c) => (
+        <li>
+          <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false" set:html={icons[c.title] ?? ''} />
+          <h3>{c.title}</h3>
+          <p>{c.body}</p>
+        </li>
+      ))}
+    </ul>
+
+    <dl class="values">
+      {vm.values.map((v) => (
+        <div>
+          <dt lang="ms">{v.name}</dt>
+          <dd>{v.meaning}</dd>
+        </div>
+      ))}
+    </dl>
+  </div>
+</section>
+
+<style>
+  .vision { background: var(--sunset); --ink-soft: var(--sunset-soft); }
+  .v {
+    font-size: clamp(2.6rem, 8.4vw, 6rem); line-height: 0.95; letter-spacing: -0.04em; max-width: 15ch;
+  }
+  .v :global(em) { font-style: normal; color: var(--yellow); }
+  .mission { margin-top: clamp(36px, 5vw, 56px); max-width: 44ch; }
+  .mission h3 { font-size: 1.25rem; letter-spacing: -0.01em; margin-bottom: 10px; }
+  .mission p { font-size: clamp(1.15rem, 2vw, 1.45rem); line-height: 1.45; color: var(--sunset-soft); }
+
+  .commit { display: grid; grid-template-columns: 1fr; margin-top: clamp(56px, 8vw, 90px); border-top: 1.5px solid rgba(243, 201, 207, 0.45); }
+  .commit li { padding: 26px 0 28px; border-bottom: 1.5px solid rgba(243, 201, 207, 0.3); }
+  .commit svg { width: 44px; height: 44px; fill: none; stroke: var(--yellow); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .commit h3 { font-size: clamp(1.8rem, 3vw, 2.1rem); margin: 16px 0 8px; letter-spacing: -0.03em; }
+  .commit p { font-size: 1rem; color: var(--sunset-soft); max-width: 32ch; }
+
+  .values { display: grid; gap: 28px; margin-top: clamp(56px, 8vw, 84px); }
+  .values dt { font: 800 clamp(2.2rem, 5vw, 2.9rem)/1 var(--display); letter-spacing: -0.04em; color: var(--yellow); }
+  .values dd { margin-top: 8px; color: var(--sunset-soft); font-size: 1.0625rem; max-width: 30ch; }
+
+  @media (min-width: 700px) {
+    .commit { grid-template-columns: repeat(2, 1fr); }
+    .commit li:nth-child(even) { padding-left: 28px; border-left: 1.5px solid rgba(243, 201, 207, 0.3); }
+    .values { grid-template-columns: repeat(3, 1fr); }
+  }
+  @media (min-width: 1100px) {
+    .mission { margin-left: 38%; }
+    .commit { grid-template-columns: repeat(4, 1fr); border-bottom: 0; }
+    .commit li { border-bottom: 0; padding-right: 28px; }
+    .commit li + li { padding-left: 28px; border-left: 1.5px solid rgba(243, 201, 207, 0.3); }
+  }
+</style>

@@ -1,0 +1,95 @@
+---
+// A stylised, illustrative UK. Two independent layers:
+//   1. the seven chapter areas (from about.chapters)
+//   2. the committee members' base cities (from committee.members[].uk_base)
+// No line, label or interaction joins a chapter to a city.
+import type { Member } from '../data/content';
+
+interface Props { chapters: string[]; members: Member[] }
+const { chapters, members } = Astro.props;
+
+const LAND =
+  'M96 38L128 10L172 18L196 50L178 84L198 112L188 150L210 184L226 224L246 262L272 300L290 336L272 372L234 390L184 390L130 398L88 410L46 426L40 408L76 392L92 372L114 356L96 336L62 330L56 300L74 282L84 252L92 226L112 212L124 190L132 164L138 140L122 120L96 112L80 86Z';
+
+// Illustrative placement of each chapter area (general regions, not boundaries).
+const zones: Record<string, { cx: number; cy: number; rx: number; ry: number; lx: number; ly: number }> = {
+  Scotland: { cx: 132, cy: 70, rx: 46, ry: 48, lx: 132, ly: 40 },
+  'North West': { cx: 142, cy: 196, rx: 26, ry: 30, lx: 100, ly: 176 },
+  'Yorkshire & North East': { cx: 194, cy: 190, rx: 28, ry: 38, lx: 236, ly: 148 },
+  Wales: { cx: 86, cy: 298, rx: 28, ry: 40, lx: 52, ly: 262 },
+  Midlands: { cx: 168, cy: 290, rx: 38, ry: 34, lx: 176, ly: 334 },
+  'South West': { cx: 102, cy: 384, rx: 52, ry: 24, lx: 100, ly: 418 },
+  'London & South East': { cx: 248, cy: 350, rx: 40, ry: 34, lx: 252, ly: 396 },
+};
+const shortLabel: Record<string, string> = { 'Yorkshire & North East': 'Yorkshire & NE', 'London & South East': 'London & SE' };
+
+// Illustrative city positions: a=anchor of the label.
+const cityPos: Record<string, { x: number; y: number; dx: number; dy: number; a: 'start' | 'end' }> = {
+  Glasgow: { x: 118, y: 98, dx: 8, dy: 4, a: 'start' },
+  Manchester: { x: 150, y: 214, dx: -8, dy: 4, a: 'end' },
+  Leeds: { x: 176, y: 208, dx: 8, dy: 4, a: 'start' },
+  Birmingham: { x: 156, y: 290, dx: 8, dy: 4, a: 'start' },
+  Cardiff: { x: 104, y: 338, dx: -8, dy: 4, a: 'end' },
+  Bristol: { x: 126, y: 352, dx: 8, dy: 12, a: 'start' },
+  London: { x: 240, y: 344, dx: -8, dy: -8, a: 'end' },
+};
+const byBase = new Map<string, string[]>();
+for (const m of members) byBase.set(m.uk_base, [...(byBase.get(m.uk_base) ?? []), m.name]);
+const cities = [...byBase.keys()].filter((c) => cityPos[c]).map((c) => ({ name: c, people: byBase.get(c)!, ...cityPos[c]! }));
+---
+
+<figure class="map" data-map>
+  <svg viewBox="0 0 320 450" role="group" aria-label="Stylised map of the UK with two separate layers: chapter areas and committee base cities">
+    <path class="land" d={LAND}></path>
+    <g class="layer chapters" data-layer="chapters" aria-hidden="true">
+      {chapters.map((c) => zones[c] && (
+        <g>
+          <ellipse cx={zones[c]!.cx} cy={zones[c]!.cy} rx={zones[c]!.rx} ry={zones[c]!.ry}></ellipse>
+          <text x={zones[c]!.lx} y={zones[c]!.ly} text-anchor="middle">{shortLabel[c] ?? c}</text>
+        </g>
+      ))}
+    </g>
+    <g class="layer cities" data-layer="cities">
+      {cities.map((c) => (
+        <g class="city" data-city={c.name} tabindex="0" role="button" aria-pressed="false" aria-label={`${c.name}: ${c.people.join(', ')}`}>
+          <circle class="hit" cx={c.x} cy={c.y} r="16"></circle>
+          <circle class="dot" cx={c.x} cy={c.y} r="5.5"></circle>
+          <text x={c.x + c.dx} y={c.y + c.dy} text-anchor={c.a}>{c.name}</text>
+        </g>
+      ))}
+    </g>
+  </svg>
+  <div class="layers" role="group" aria-label="Map layers">
+    <button type="button" aria-pressed="true" data-toggle="chapters">Chapter areas ({chapters.length})</button>
+    <button type="button" aria-pressed="true" data-toggle="cities">Base cities ({cities.length})</button>
+  </div>
+  <figcaption>
+    <span class="status" role="status" aria-live="polite" data-map-status>Select a city to see who is based there.</span>
+    <span class="fine">Two separate layers. Illustrative, not to scale.</span>
+  </figcaption>
+</figure>
+
+<style>
+  .map { margin: 0; --focus: var(--yellow); }
+  svg { width: 100%; height: auto; max-height: 560px; overflow: visible; }
+  .land { fill: #262c78; stroke: #8a93d6; stroke-width: 1.5; stroke-linejoin: round; }
+  .layer { transition: opacity 0.35s var(--ease); }
+  .map[data-hide~='chapters'] .chapters, .map[data-hide~='cities'] .cities { opacity: 0; pointer-events: none; visibility: hidden; transition: opacity 0.35s var(--ease), visibility 0s 0.35s; }
+  .chapters ellipse { fill: rgba(245, 196, 0, 0.13); stroke: var(--yellow); stroke-width: 1.4; stroke-dasharray: 4 4; }
+  .chapters text { font: 700 9.5px var(--display); fill: var(--yellow); }
+  .city { cursor: pointer; outline: none; }
+  .city .hit { fill: transparent; }
+  .city .dot { fill: var(--offwhite); stroke: var(--dusk); stroke-width: 2; transition: r 0.25s var(--ease), fill 0.25s; }
+  .city text { font: 600 9.5px var(--display); fill: var(--offwhite); paint-order: stroke; stroke: #262c78; stroke-width: 3px; stroke-linejoin: round; }
+  .city:hover .dot, .city.is-lit .dot { r: 8; fill: var(--yellow); }
+  .city:focus-visible .hit { stroke: var(--yellow); stroke-width: 2; }
+  .layers { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+  .layers button {
+    min-height: 44px; padding: 8px 14px; border: 2px solid var(--light-soft); background: transparent; border-radius: 2px;
+    font: 700 0.875rem/1.1 var(--display); color: var(--offwhite); transition: background-color 0.2s, color 0.2s;
+  }
+  .layers button[aria-pressed='true'] { background: var(--yellow); color: var(--navy); border-color: var(--yellow); }
+  figcaption { margin-top: 12px; display: grid; gap: 4px; font-family: var(--display); }
+  .status { font-weight: 700; font-size: 0.9375rem; color: var(--offwhite); min-height: 1.5em; }
+  .fine { font-weight: 600; font-size: 0.8125rem; color: var(--light-soft); }
+</style>

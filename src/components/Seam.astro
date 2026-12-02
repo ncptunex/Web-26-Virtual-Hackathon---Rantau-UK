@@ -1,0 +1,76 @@
+---
+// A wordless landscape between two sections. The page colour changes here and
+// nowhere else, so no text ever sits in a blend. The string crosses it.
+interface Props {
+  from: string;
+  to: string;
+  mid?: string;
+  kind?: 'terrace' | 'sun' | 'lanterns' | 'night';
+  thread: [string, string]; // string colour at the top and the bottom of the seam
+  swing?: 'to-center' | 'to-left';
+  id: string;
+}
+const { from, to, mid, kind, thread, swing, id } = Astro.props;
+const style = `--from:${from};--to:${to};${mid ? `--mid:${mid};` : ''}--thread:linear-gradient(${thread[0]},${thread[1]})`;
+---
+
+<div class:list={['seam', { 'has-mid': !!mid, swing: !!swing }]} style={style} aria-hidden="true">
+  {kind && (
+    <svg class="art" viewBox="0 0 1360 200" preserveAspectRatio="xMidYMax slice" focusable="false">
+      {kind === 'terrace' && (
+        <g fill="#3a4066" opacity=".24">
+          <use href="#terrace" x="90" y="108" width="300" height="92"></use>
+          <use href="#terrace" x="430" y="124" width="220" height="76"></use>
+          <use href="#terrace" x="720" y="100" width="320" height="100"></use>
+          <use href="#terrace" x="1080" y="122" width="240" height="78"></use>
+        </g>
+      )}
+      {kind === 'sun' && (
+        <g>
+          <path d="M1010 200a96 96 0 0 1 192 0Z" fill="#f5c400"></path>
+          <path d="M0 200Q340 168 680 190T1360 184V200Z" fill="#8e1226" opacity=".55"></path>
+        </g>
+      )}
+      {kind === 'lanterns' && (
+        <g fill="#f5c400">
+          <circle cx="260" cy="118" r="5"></circle><circle cx="470" cy="70" r="4"></circle>
+          <circle cx="690" cy="132" r="6"></circle><circle cx="910" cy="64" r="4"></circle>
+          <circle cx="1100" cy="118" r="5"></circle><circle cx="1260" cy="84" r="4"></circle>
+        </g>
+      )}
+    </svg>
+  )}
+  {swing ? (
+    <svg class="swing-svg" viewBox="0 0 100 100" preserveAspectRatio="none" focusable="false">
+      <defs>
+        <linearGradient id={`g-${id}`} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color={thread[0]}></stop>
+          <stop offset="1" stop-color={thread[1]}></stop>
+        </linearGradient>
+      </defs>
+      <path
+        d={swing === 'to-center' ? 'M0 0C0 56 100 44 100 100' : 'M100 0C100 56 0 44 0 100'}
+        fill="none" stroke={`url(#g-${id})`} stroke-width="3" vector-effect="non-scaling-stroke"
+      ></path>
+    </svg>
+  ) : null}
+  <i class="thread"></i>
+</div>
+
+<style>
+  .seam {
+    position: relative; height: clamp(110px, 13vw, 200px); overflow: hidden;
+    background: linear-gradient(var(--from), var(--to));
+    background: linear-gradient(in oklab, var(--from), var(--to));
+  }
+  .seam.has-mid {
+    background: linear-gradient(var(--from), var(--mid), var(--to));
+    background: linear-gradient(in oklab, var(--from), var(--mid), var(--to));
+  }
+  .art { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .swing-svg { display: none; position: absolute; top: 0; bottom: 0; left: var(--rail-x); width: calc(50% - var(--rail-x)); height: 100%; }
+  @media (min-width: 900px) {
+    .swing .swing-svg { display: block; }
+    .swing .thread { display: none; }
+  }
+</style>

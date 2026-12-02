@@ -1,0 +1,444 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rantau UK — Design direction preview (not the website)</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="preview.css">
+</head>
+<body>
+
+<!-- ============ shared SVG library ============ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <clipPath id="sil"><path d="M200 18C212 30 222 46 222 66C222 80 223 88 226 94C262 80 340 92 392 116C388 140 366 186 332 198C306 208 262 208 244 220C290 232 314 292 296 330C280 358 236 378 200 380C164 378 120 358 104 330C86 292 110 232 156 220C138 208 94 208 68 198C34 186 12 140 8 116C60 92 138 80 174 94C177 88 178 80 178 66C178 46 188 30 200 18Z"/></clipPath>
+    <!-- pucuk rebung (bamboo shoot) songket border -->
+    <pattern id="rebung" width="20" height="26" patternUnits="userSpaceOnUse"><path d="M10 2L18 24H2Z" fill="#F5F6FA" opacity=".5"/><path d="M10 10L14 22H6Z" fill="#B4182D"/></pattern>
+    <!-- belah ketupat lattice -->
+    <pattern id="lattice" width="26" height="26" patternUnits="userSpaceOnUse"><path d="M13 1.5L24.5 13L13 24.5L1.5 13Z" fill="none" stroke="#F5C400" stroke-width="1.3" opacity=".55"/></pattern>
+    <pattern id="lattice-sm" width="14" height="14" patternUnits="userSpaceOnUse"><path d="M7 1L13 7L7 13L1 7Z" fill="none" stroke="#F5C400" stroke-width=".9" opacity=".5"/></pattern>
+
+    <symbol id="wau-body" viewBox="0 0 400 400">
+      <g clip-path="url(#sil)">
+        <rect width="400" height="400" fill="#F5C400"/>
+        <path d="M0 60H152V222H0ZM248 60H400V222H248Z" fill="#B4182D"/>
+        <path d="M0 60H152V222H0ZM248 60H400V222H248Z" fill="url(#rebung)"/>
+        <path d="M150 0H250V98H150Z" fill="#0B1033"/>
+        <path d="M0 224H400V400H0Z" fill="#0B1033"/>
+        <path d="M0 224H400V400H0Z" fill="url(#lattice)"/>
+        <path d="M200 18C212 30 222 46 222 66C222 80 223 88 226 94C262 80 340 92 392 116C388 140 366 186 332 198C306 208 262 208 244 220C290 232 314 292 296 330C280 358 236 378 200 380C164 378 120 358 104 330C86 292 110 232 156 220C138 208 94 208 68 198C34 186 12 140 8 116C60 92 138 80 174 94C177 88 178 80 178 66C178 46 188 30 200 18Z" transform="translate(200 200) scale(.93) translate(-200 -200)" fill="none" stroke="#F5C400" stroke-width="2" opacity=".95"/>
+        <path d="M8 116Q200 172 392 116" fill="none" stroke="#0B1033" stroke-width="2.6" opacity=".6"/>
+        <path d="M200 98V222" stroke="#0B1033" stroke-width="2.6" opacity=".6"/>
+        <path d="M200 46l12 14-12 14-12-14z" fill="#F5C400"/>
+        <g fill="#0B1033"><path d="M200 116l11 12-11 12-11-12z"/><path d="M200 152l11 12-11 12-11-12z"/><path d="M200 188l9 10-9 10-9-10z"/></g>
+        <path d="M200 238l8 9-8 9-8-9z" fill="#F5C400"/>
+        <!-- bulan (crescent), horns up -->
+        <path d="M160.2 266.6A52 52 0 1 0 239.8 266.6A44.3 44.3 0 1 1 160.2 266.6Z" fill="#F5C400"/>
+      </g>
+      <path d="M200 18C212 30 222 46 222 66C222 80 223 88 226 94C262 80 340 92 392 116C388 140 366 186 332 198C306 208 262 208 244 220C290 232 314 292 296 330C280 358 236 378 200 380C164 378 120 358 104 330C86 292 110 232 156 220C138 208 94 208 68 198C34 186 12 140 8 116C60 92 138 80 174 94C177 88 178 80 178 66C178 46 188 30 200 18Z" fill="none" style="stroke:var(--wau-line,#0B1033)" stroke-width="4" stroke-linejoin="round"/>
+    </symbol>
+
+    <symbol id="wau" viewBox="0 0 400 600">
+      <path d="M200 380C176 420 226 452 200 494C180 528 216 556 200 592" fill="none" stroke="#B4182D" stroke-width="7" stroke-linecap="round"/>
+      <g fill="#F5C400" style="stroke:var(--wau-line,#0B1033)" stroke-width="2.2" stroke-linejoin="round"><path d="M209 438l10 12-10 12-10-12z"/><path d="M197 504l10 12-10 12-10-12z"/><path d="M207 562l8 10-8 10-8-10z"/></g>
+      <use href="#wau-body" width="400" height="400"/>
+    </symbol>
+
+    <symbol id="rumah" viewBox="0 0 240 150">
+      <path d="M0 72Q40 66 76 36L120 8L164 36Q200 66 240 72L226 82H14Z"/>
+      <path d="M119 0H121V10H119Z"/>
+      <path d="M46 84H194V120H46Z"/>
+      <path d="M58 120H64V150H58ZM117 120H123V150H117ZM176 120H182V150H176Z"/>
+    </symbol>
+
+    <symbol id="terrace" viewBox="0 0 260 110">
+      <path d="M0 110V56L30 30L60 56V110ZM64 110V50L98 22L132 50V110ZM136 110V58L164 34L192 58V110ZM196 110V52L228 26L260 52V110Z"/>
+      <path d="M12 30V14H20V34ZM82 24V6H92V26ZM146 40V22H154V44ZM212 30V12H220V32Z"/>
+    </symbol>
+  </defs>
+</svg>
+
+<!-- ============ board header ============ -->
+<header class="board-head">
+  <h1>Rantau UK — design direction preview</h1>
+  <p>This board is a disposable design preview, not the website. It shows the proposed identity, system and section compositions for review. All copy on it is taken word for word from <code>content.json</code>. Nothing here is final until approved. Fictional organisation, created for the WEB '26 hackathon.</p>
+</header>
+
+<!-- ============ PLATE 1 : concept + wau bulan ============ -->
+<section class="plate" aria-labelledby="p1">
+  <header><h2 id="p1">1. The idea and the wau bulan</h2><span>Identity</span></header>
+  <div class="frame concept">
+    <div>
+      <h3>The string never breaks.</h3>
+      <p>A wau flies far from where it was made, yet one string still reaches the hand that holds it. That is “Far from home, close at heart.”</p>
+      <p>On the page the string does four jobs. It is the scroll thread from the first screen to the festival. It is the spine of the History timeline. It is the network that joins chapters, committee and members. At the end it is tied to the string lights of the Pasar Malam.</p>
+      <p>The wau is drawn as a wau bulan: broad outspread wings, a head, a waisted body, the moon crescent (bulan) low in the body, and a trailing tail (ekor). Songket geometry stays quiet: pucuk rebung (bamboo-shoot) triangles on the wings and a belah ketupat lattice on the body. The logo is the same kite, reduced.</p>
+      <p style="margin-top:22px;display:flex;align-items:center;gap:14px;font-family:var(--display);font-weight:800;font-size:28px;letter-spacing:-.03em"><svg width="46" height="46" viewBox="0 0 400 400" aria-hidden="true"><use href="#wau-body" width="400" height="400"/></svg>Rantau UK<span style="font-weight:600;font-size:14px;color:var(--ink-soft);letter-spacing:0">logo lock-up (proposal)</span></p>
+    </div>
+    <div class="anatomy" aria-hidden="true">
+      <svg class="big" viewBox="0 0 400 600" width="360" height="540"><use href="#wau" width="400" height="600"/></svg>
+      <div class="tag l" style="left:0;top:6px;--w:44px"><b>Kepala</b>head, diamond (belah ketupat)</div>
+      <div class="tag l" style="left:0;top:132px;--w:44px"><b>Sayap</b>wings with pucuk rebung border</div>
+      <div class="tag l" style="left:0;top:300px;--w:44px"><b>Badan</b>lattice body in night navy</div>
+      <div class="tag r" style="left:572px;top:262px;--w:34px"><b>Bulan</b>the crescent, horns up</div>
+      <div class="tag r" style="left:572px;top:440px;--w:34px"><b>Ekor</b>tail, a chain of diamonds</div>
+      <div class="tag r" style="left:572px;top:92px;--w:34px"><b>Busur</b>bowed spar, hums in the wind</div>
+    </div>
+  </div>
+  <p class="note"><b>Craft note.</b> Four colours only: wau yellow, ruby, night navy and off-white. The outline colour is a CSS variable, so the same wau works on pale morning grounds and on the festival night. It is one inline SVG (about 3 KB), animated with transforms only.</p>
+</section>
+
+<!-- ============ PLATE 2 : sky arc ============ -->
+<section class="plate" aria-labelledby="p2">
+  <header><h2 id="p2">2. One sky, one day: the colour system</h2><span>Palette and section transitions</span></header>
+  <div class="frame arc">
+    <div class="arc-map">
+      <!-- bands -->
+      <div class="band" style="top:0;height:230px;background:var(--mist)"><span>Hero · morning mist · leaving home</span></div>
+      <div class="seam" style="top:230px;height:80px;background:linear-gradient(in oklab,var(--mist),var(--sky))"></div>
+      <div class="band" style="top:310px;height:160px;background:var(--sky)"><span>About · daylight</span></div>
+      <div class="seam" style="top:470px;height:90px;background:linear-gradient(in oklab,var(--sky),var(--gold))"></div>
+      <div class="band" style="top:560px;height:240px;background:var(--gold)"><span>History · golden hour, warm like old film</span></div>
+      <div class="seam" style="top:800px;height:130px;background:linear-gradient(in oklab,var(--gold),#E08A2E 55%,var(--sunset))"></div>
+      <div class="band" style="top:930px;height:150px;background:var(--sunset)"><span style="color:var(--navy)">Vision &amp; Mission · sunset</span></div>
+      <div class="seam" style="top:1080px;height:80px;background:linear-gradient(in oklab,var(--sunset),#4A1A55 50%,var(--dusk))"></div>
+      <div class="band" style="top:1160px;height:130px;background:var(--dusk)"><span>Committee · blue hour</span></div>
+      <div class="seam" style="top:1290px;height:70px;background:linear-gradient(in oklab,var(--dusk),var(--night))"></div>
+      <div class="band" style="top:1360px;height:120px;background:var(--night)"><span>Festival · night, string lights on</span></div>
+      <svg class="thread" viewBox="0 0 600 1480" preserveAspectRatio="none" aria-hidden="true">
+        <defs><linearGradient id="thr" gradientUnits="userSpaceOnUse" x1="0" y1="800" x2="0" y2="930"><stop offset="0" stop-color="#B4182D"/><stop offset="1" stop-color="#F5C400"/></linearGradient></defs>
+        <!-- silhouettes -->
+        <g fill="#B7C8E6"><use href="#rumah" x="300" y="206" width="110" height="69"/><use href="#rumah" x="420" y="214" width="84" height="52"/><use href="#rumah" x="150" y="214" width="92" height="58"/></g>
+        <g fill="#7F9BCB"><use href="#terrace" x="340" y="448" width="200" height="85"/><use href="#terrace" x="110" y="458" width="150" height="64"/></g>
+        
+        <path d="M426 930a44 44 0 0 1 88 0Z" fill="#F5C400"/>
+        <g fill="#F5C400"><circle cx="150" cy="1140" r="5"/><circle cx="260" cy="1118" r="4"/><circle cx="360" cy="1146" r="6"/><circle cx="470" cy="1122" r="4"/><circle cx="530" cy="1150" r="5"/></g>
+        <path d="M0 1296Q150 1352 300 1296T600 1296" fill="none" stroke="#F5C400" stroke-width="2" opacity=".8"/>
+        <g fill="#F5C400"><circle cx="75" cy="1318" r="6"/><circle cx="150" cy="1328" r="6"/><circle cx="225" cy="1319" r="6"/><circle cx="300" cy="1296" r="6"/><circle cx="375" cy="1319" r="6"/><circle cx="450" cy="1328" r="6"/><circle cx="525" cy="1318" r="6"/></g>
+        <!-- the string -->
+        <path d="M60 40C95 140 25 230 60 330S95 500 60 600S25 760 60 800" fill="none" stroke="#B4182D" stroke-width="3.2" vector-effect="non-scaling-stroke"/>
+        <path d="M60 800C85 850 40 890 60 930" fill="none" stroke="url(#thr)" stroke-width="3.2" vector-effect="non-scaling-stroke"/>
+        <path d="M60 930C80 1000 40 1060 60 1100S85 1200 60 1280 70 1340 60 1400" fill="none" stroke="#F5C400" stroke-width="3.2" vector-effect="non-scaling-stroke"/>
+        <g fill="#F2DFA0" stroke="#B4182D" stroke-width="2.5"><path d="M60 590l7 7-7 7-7-7z"/><path d="M60 625l7 7-7 7-7-7z"/><path d="M60 660l7 7-7 7-7-7z"/><path d="M60 695l7 7-7 7-7-7z"/><path d="M60 730l7 7-7 7-7-7z"/><path d="M60 765l7 7-7 7-7-7z"/></g>
+      </svg>
+    </div>
+    <div class="swatches">
+      <div class="sw-head">Palette and measured contrast</div>
+      <div class="sw"><i style="background:var(--mist)"></i><div><b>Mist #F2F5FB</b>Hero ground. Navy ink 16.9 : 1<small>A pale British morning. Cool, so the warm wau glows against it.</small></div></div>
+      <div class="sw"><i style="background:var(--sky)"></i><div><b>Sky #DCE7F6</b>About ground. Navy ink 14.8 : 1<small>Daylight. Ink-soft #3A4066 reads at 8.0 : 1 here.</small></div></div>
+      <div class="sw"><i style="background:var(--gold)"></i><div><b>Gold #F2DFA0</b>History ground. Navy 13.9 : 1, ruby 5.1 : 1<small>Warm film light. The ruby thread is legible on it.</small></div></div>
+      <div class="sw"><i style="background:#E08A2E"></i><div><b>Amber #E08A2E</b>Seam only, carries no text<small>The orange of a sunset between gold and ruby. Blends in OKLab so it never goes muddy.</small></div></div>
+      <div class="sw"><i style="background:var(--sunset)"></i><div><b>Sunset #8E1226</b>Vision ground. Off-white 8.6 : 1, yellow 5.6 : 1<small>The one committed colour moment. Deeper than the brand red so text clears AAA.</small></div></div>
+      <div class="sw"><i style="background:var(--dusk)"></i><div><b>Dusk #1B1F5E</b>Committee ground. Off-white 13.9 : 1, yellow 9.1 : 1<small>Blue hour. Light-soft #C9CFEA body text reads at 9.7 : 1.</small></div></div>
+      <div class="sw"><i style="background:var(--night)"></i><div><b>Night #0B1033</b>Festival ground. Off-white 17.1 : 1, yellow 11.3 : 1<small>The brand navy. The string lights and lanterns need this depth.</small></div></div>
+      <div class="sw"><i style="background:var(--ruby)"></i><div><b>Ruby #B4182D</b>Thread and accents on light (5.1 to 6.2 : 1)<small>Never used as a text colour on dark, where it fails at 2.7 : 1.</small></div></div>
+      <div class="sw"><i style="background:var(--yellow)"></i><div><b>Wau yellow #F5C400</b>Thread and accents on dark. Navy on it 11.3 : 1<small>Jalur Gemilang colours are used sparingly: ruby, yellow and navy appear only as accents.</small></div></div>
+      <div class="sw-head" style="margin-top:12px">How the sky moves</div>
+      <p style="font-size:15px;max-width:none">Each section is a plateau where the text colours are fixed and tested. The colour only changes inside a seam, a wordless landscape where the string crosses a horizon. Kampung roofs in the morning, terrace roofs in the day, a setting sun, lanterns, then string lights. No text sits in a seam, so no contrast is ever measured mid-blend. The page background is one colour driven by a CSS variable, with no gradient layers. The thread changes from ruby to yellow inside the sunset seam.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PLATE 3 : type ============ -->
+<section class="plate" aria-labelledby="p3">
+  <header><h2 id="p3">3. Typography</h2><span>Two families, about 100 KB of self-hosted WOFF2</span></header>
+  <div class="frame type">
+    <div>
+      <div class="d1">Far from home, close at heart.</div>
+      <div class="meta">Bricolage Grotesque 800. Display and interface. Tracking −0.04em. Largest size 96px.</div>
+      <div class="d2" style="font-weight:600;letter-spacing:-.03em">Festival Rantau 2027</div>
+      <div class="meta">Bricolage Grotesque 600 for secondary display, labels, buttons, navigation.</div>
+      <div class="scale">
+        <div><span>Display XL</span><span style="font-family:var(--display);font-weight:800;font-size:30px;letter-spacing:-.04em;line-height:1">96 / 0.93 · hero, vision, festival</span></div>
+        <div><span>Display L</span><span style="font-family:var(--display);font-weight:800;font-size:34px;letter-spacing:-.035em;line-height:1">64 / 1.0 · section titles</span></div>
+        <div><span>Heading</span><span style="font-family:var(--display);font-weight:800;font-size:24px;letter-spacing:-.02em;line-height:1">30 / 1.05 · milestones, commitments</span></div>
+        <div><span>UI</span><span style="font-family:var(--display);font-weight:700;font-size:16px">16.5 · nav, buttons, labels</span></div>
+      </div>
+    </div>
+    <div>
+      <div class="body-l">Rantau UK is a volunteer-run network that connects Malaysians living in Britain: students, families, professionals and the 42 community associations they belong to.</div>
+      <div class="meta">Literata 400, 17 to 21px, line height 1.55, measure 62ch. The warm reading face for descriptions and bios.</div>
+      <div class="q">“Every one of us was new here once.”</div>
+      <div class="meta">Literata italic for the committee's quotes and the testimonials.</div>
+      <p class="note" style="margin-top:26px"><b>Why these.</b> Bricolage Grotesque has ink-trapped, slightly wonky letterforms that feel hand-cut, like paper kite cuttings. Set tight and heavy, it reads as a festival poster. Literata is a text serif made for screens, so long bios stay easy to read. Both are open-licence variable fonts, fetched as Latin and Latin-extended subsets. Malay words render correctly. Neither appears on Impeccable's list of over-used defaults.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PLATE 4 : hero ============ -->
+<section class="plate" aria-labelledby="p4">
+  <header><h2 id="p4">4. Hero, first viewport (desktop 1360 and mobile 390)</h2><span>About starts here</span></header>
+  <div style="display:grid;grid-template-columns:1360px;gap:44px">
+  <div class="frame hero" role="img" aria-label="Hero composition">
+    <div class="demo-bar"><i></i>Demo content — fictional organisation<i></i></div>
+    <div class="site-head">
+      <a class="brand" href="#"><svg viewBox="0 0 400 400" aria-hidden="true"><use href="#wau-body" width="400" height="400"/></svg>Rantau UK</a>
+      <nav><a href="#" aria-current="true">About</a><a href="#">History</a><a href="#">Vision &amp; Mission</a><a href="#">Committee</a><a href="#">Festival</a></nav>
+      <a class="btn btn-join" href="#">Join, it's free</a>
+    </div>
+    <svg class="scene" style="top:30px;height:830px" viewBox="0 0 1360 830" aria-hidden="true">
+      <path d="M0 735Q340 695 680 730T1360 724V830H0Z" fill="#E6ECF8"/>
+      <g fill="#D3DEF0"><use href="#rumah" x="640" y="676" width="120" height="75"/><use href="#rumah" x="800" y="684" width="96" height="60"/><use href="#rumah" x="470" y="690" width="100" height="62"/></g>
+      <path d="M0 792Q400 770 800 790T1360 784V830H0Z" fill="#DCE7F6"/>
+      <use href="#rumah" x="104" y="664" width="264" height="165" fill="#B7C8E6"/>
+      <use href="#wau" x="0" y="0" width="400" height="600" transform="translate(1068 300) rotate(11) scale(1.1) translate(-200 -200)"/>
+      <path d="M994 480C930 600 760 566 600 626S330 668 236 678" fill="none" stroke="#B4182D" stroke-width="2.6" stroke-linecap="round"/>
+      <path d="M236 668l7 10-7 10-7-10z" fill="#B4182D"/>
+    </svg>
+    <div class="copy">
+      <h1>Far from home, <em>close at heart.</em></h1>
+      <p class="lede">Rantau UK is a volunteer-run network that connects Malaysians living in Britain: students, families, professionals and the 42 community associations they belong to.</p>
+      <div class="cta"><a class="btn btn-primary" href="#">Get Festival Rantau tickets</a><a class="btn btn-text" href="#">Join Rantau UK — it's free</a></div>
+    </div>
+    <div class="stamp">Malaysian Diaspora Network UK<br>Rangkaian Anak Rantau Malaysia UK</div>
+  </div>
+  <div style="display:flex;gap:56px;align-items:flex-start">
+    <div class="phone" role="img" aria-label="Mobile hero composition">
+      <div class="demo-bar"><i></i>Demo content — fictional organisation<i></i></div>
+      <div class="m-head"><a class="brand" href="#" style="font-size:21px"><svg viewBox="0 0 400 400" aria-hidden="true" style="width:30px;height:30px"><use href="#wau-body" width="400" height="400"/></svg>Rantau UK</a><div class="menu"><i></i></div></div>
+      <svg style="position:absolute;left:0;top:26px" width="390" height="818" viewBox="0 0 390 818" aria-hidden="true">
+        <path d="M0 740Q130 722 260 738T390 732V818H0Z" fill="#E6ECF8"/>
+        <g fill="#D3DEF0"><use href="#rumah" x="190" y="722" width="70" height="44"/><use href="#rumah" x="290" y="730" width="64" height="40"/></g>
+        <path d="M0 780Q130 770 260 780T390 776V818H0Z" fill="#DCE7F6"/>
+        <use href="#rumah" x="14" y="722" width="110" height="69" fill="#B7C8E6"/>
+        <use href="#wau" x="0" y="0" width="400" height="600" transform="translate(268 176) rotate(11) scale(.5) translate(-200 -200)"/>
+        <path d="M258 262C190 330 50 316 13 372L13 690Q13 712 69 720" fill="none" stroke="#B4182D" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M69 712l5 8-5 8-5-8z" fill="#B4182D"/>
+      </svg>
+      <h1 style="font-size:42px;top:392px">Far from home, <em>close at heart.</em></h1>
+      <p class="lede" style="top:490px;font-size:15px">Rantau UK is a volunteer-run network that connects Malaysians living in Britain: students, families, professionals and the 42 community associations they belong to.</p>
+      <div class="cta" style="top:612px"><a class="btn btn-primary" href="#" style="font-size:15.5px">Get Festival Rantau tickets</a><a class="btn" href="#" style="border:2px solid var(--navy);font-size:15.5px">Join Rantau UK — it's free</a></div>
+    </div>
+    <div style="max-width:660px">
+      <p class="note" style="margin-top:0"><b>First viewport.</b> The wau is cropped by the page edge, which implies a bigger sky. Its string sags across the screen to a kampung roof at bottom left: the hand that holds it. The headline is the only large type. The primary action (tickets, in ruby) and the secondary (join) sit directly under the one sentence that says what Rantau UK is. The full English and Malay names sit bottom right as a quiet stamp.</p>
+      <p class="note"><b>Mobile.</b> The string drops to the left gutter and turns into the page's scroll rail. The wau and the thread stay in the first viewport, but no motion path is animated on phones. The hero, tagline and both actions are above the fold at 390 × 844.</p>
+      <p class="note"><b>Scroll behaviour (desktop).</b> The wau drifts up and right as you scroll while its string pays out, then passes behind the headline and settles as the small logo mark in the header. From there the string runs down the left gutter through every section.</p>
+      <p class="note"><b>Demo label.</b> A 30px bar is fixed above the header on every viewport, and it repeats in the footer. It is part of the design, in navy with a yellow diamond.</p>
+      <p class="note"><b>Tablet (768 to 1199).</b> Two columns: the headline moves to 64px and the wau shrinks to 360px. The nav collapses to the menu button below 1000px.</p>
+    </div>
+  </div>
+  </div>
+</section>
+
+<!-- ============ PLATE 5 : about ============ -->
+<section class="plate" aria-labelledby="p5">
+  <header><h2 id="p5">5. About</h2><span>Required section 1 · Sky ground</span></header>
+  <div class="frame sec about">
+    <div class="cols">
+      <h2 class="meaning" style="font-size:44px;letter-spacing:-.025em;line-height:1.12">To '<b>merantau</b>' is to leave home to find your way in the world. '<b>Anak rantau</b>' are the people who do it — and in the UK, there are tens of thousands of us.</h2>
+      <div class="side"><p>We started as six students sharing news by email. Today we link campus societies and regional associations from Aberdeen to Plymouth, run a welfare helpline, match new arrivals with buddies, and throw the biggest Malaysian festival in Europe every summer. Everything we do is run by volunteers, and everyone with a connection to Malaysia is welcome.</p></div>
+      <div class="ledger">
+        <div class="fact"><b>1998</b><span>founded in London</span></div>
+        <div class="fact"><b>42</b><span>affiliated associations</span></div>
+        <div class="fact"><b>7</b><span>regional chapters</span></div>
+        <div class="fact"><b>5,800+</b><span>registered members</span></div>
+        <div class="fact"><b>100%</b><span>volunteer-run</span></div>
+      </div>
+      <ul class="chapters" aria-label="Regional chapters"><li>London &amp; South East</li><li>Midlands</li><li>North West</li><li>Yorkshire &amp; North East</li><li>Scotland</li><li>Wales</li><li>South West</li></ul>
+    </div>
+  </div>
+  <p class="note"><b>Composition.</b> The name's meaning is the headline: it is the best sentence in the content, so it leads and is not buried. The statistics are a staggered ledger on a diagonal, as if hanging from the string, not a row of boxes. They count up once, on first view. The seven chapters are a ruled line of names with diamond separators. Also on this section: “Rantau UK”, “Malaysian Diaspora Network UK”, “Based in London, with chapters across the UK” and “founded 1998” (full text in the build).</p>
+</section>
+
+<!-- ============ PLATE 6 : history ============ -->
+<section class="plate" aria-labelledby="p6">
+  <header><h2 id="p6">6. History</h2><span>Required section 2 · Gold ground · the string becomes the timeline</span></header>
+  <div class="frame sec history">
+    <h2>From a mailing list to a nationwide network, in 28 years.</h2>
+    <div class="hist">
+      <svg viewBox="0 0 60 880" preserveAspectRatio="none" style="position:absolute;left:calc(50% - 30px);top:0;width:60px;height:100%" aria-hidden="true"><path d="M30 0C52 70 8 150 30 220S52 370 30 440S8 590 30 660S52 810 30 880" fill="none" stroke="#B4182D" stroke-width="3" vector-effect="non-scaling-stroke"/></svg>
+      <div class="m l"><div class="txt"><div class="yr">1998</div><h3>A kitchen table in Bloomsbury</h3><p>Six Malaysian postgraduate students start a mailing list to share news about Hari Raya prayers, cheap flights home and spare rooms. One of them suggests the name 'Rantau'.</p></div>
+        <div class="spot"><svg viewBox="0 0 260 170" fill="none" stroke="#B4182D" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="40" y="26" width="104" height="74" rx="4" fill="#F2DFA0"/><rect x="52" y="38" width="80" height="50" fill="#0B1033" stroke="none"/><path d="M92 100V120M68 122H116"/><path d="M30 140H236"/><path d="M60 134H128" stroke-width="5"/><path d="M178 100H208V132H178Z" fill="#F5C400"/><path d="M208 108H220Q226 116 220 124H208"/><path d="M186 86Q180 76 188 68M198 88Q192 78 200 70" stroke-width="2"/></svg></div><i class="node"></i></div>
+      <div class="m r"><div class="txt"><div class="yr">2001</div><h3>The first Festival Rantau</h3><p>300 people squeeze into a borrowed church hall in north London for nasi lemak, a karaoke machine and a homemade wau display.</p></div>
+        <div class="spot"><svg viewBox="0 0 260 170" fill="none" stroke="#B4182D" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 30Q130 90 250 30"/><path d="M34 44l8 24 14-20zM72 56l8 24 14-18zM110 62l8 24 14-18zM148 62l-8 24-14-18zM186 56l-8 24-14-18zM224 44l-8 24-14-20z" fill="#F5C400"/><path d="M40 160V110L130 80L220 110V160Z" fill="#F2DFA0"/><path d="M104 160V128H156V160"/></svg></div><i class="node"></i></div>
+      <div class="m l" style="margin-bottom:0"><div class="txt"><div class="yr">2006</div><h3>From London to the whole UK</h3><p>Associations in Manchester, Birmingham and Glasgow join. Rantau becomes a network of associations rather than a single club.</p></div>
+        <div class="spot"><svg viewBox="0 0 260 170" fill="none" stroke="#B4182D" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M104 8L124 6L142 22L132 40L146 58L140 84L156 108L150 138L128 150L96 160L78 152L84 132L74 112L84 96L72 80L84 62L92 36Z" fill="#F2DFA0"/><circle cx="120" cy="40" r="5" fill="#0B1033"/><circle cx="116" cy="82" r="5" fill="#0B1033"/><circle cx="108" cy="104" r="5" fill="#0B1033"/><circle cx="132" cy="128" r="6" fill="#B4182D"/><path d="M132 128L116 82M132 128L108 104M132 128L120 40" stroke-dasharray="3 5"/></svg></div><i class="node"></i></div>
+    </div>
+  </div>
+  <p class="note"><b>Composition.</b> Three of the eight milestones are shown. The string is the vertical spine and each year is a knot on it. Entries alternate left and right of the string, with the year as the large numeral and a small spot illustration opposite it. The sky behind the entries stays gold. The remaining five (2012, 2017, 2020, 2023, 2026) follow the same pattern, one authored spot illustration each, in one stroke style (ruby line, gold and navy fills). 2006 is drawn as a stylised UK with the three named cities connected to London. That is the only relationship the text states. The wau hangs at the top of the timeline in 1998 and the string unwinds as you scroll.</p>
+</section>
+
+<!-- ============ PLATE 7 : vision ============ -->
+<section class="plate" aria-labelledby="p7">
+  <header><h2 id="p7">7. Vision &amp; Mission</h2><span>Required section 3 · Sunset ground</span></header>
+  <div class="frame sec vision">
+    <div class="cols">
+      <h2 class="v">A Britain where every Malaysian feels at home, and <em>every home has a little Malaysia in it.</em></h2>
+      <p class="mis"><b>Our mission</b>To connect, support and celebrate Malaysians across the UK, so no one has to find their way alone.</p>
+      <div class="commit">
+        <div><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="17" cy="24" r="11"/><circle cx="31" cy="24" r="11"/></svg><h3>Connect</h3><p>Link every campus society and regional association into one network.</p></div>
+        <div><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 40C8 28 6 16 14 12C19 10 23 13 24 17C25 13 29 10 34 12C42 16 40 28 24 40Z"/></svg><h3>Support</h3><p>Make sure no Malaysian in the UK faces a crisis alone.</p></div>
+        <div><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4L40 22L24 36L8 22Z"/><path d="M24 36V46M24 10V30M11 22H37"/></svg><h3>Celebrate</h3><p>Keep every festival, language and tradition of Malaysia alive here.</p></div>
+        <div><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 44V24M24 28C24 18 16 14 8 14C8 22 14 28 24 28M24 24C24 14 30 8 40 8C40 18 34 24 24 24"/></svg><h3>Give back</h3><p>Help members build careers and contribute in the UK and back home.</p></div>
+      </div>
+      <div class="values">
+        <div><h4>Muhibbah</h4><p>Goodwill across every race, faith and state.</p></div>
+        <div><h4>Gotong-royong</h4><p>We get things done together, as volunteers.</p></div>
+        <div><h4>Hormat</h4><p>Respect for each other and for our host country.</p></div>
+      </div>
+    </div>
+  </div>
+  <p class="note"><b>Composition.</b> This is the one fully saturated colour field on the page, and the sunset gives it a reason. The vision is a single statement at display size. The mission steps in as a quieter paragraph offset to the right. The four commitments are a ruled row with line icons (drawn in one stroke weight), not cards. The values close the section as three large words. The string, now yellow, enters from the seam above and leaves toward the committee below.</p>
+</section>
+
+<!-- ============ PLATE 8 : committee + map ============ -->
+<section class="plate" aria-labelledby="p8">
+  <header><h2 id="p8">8. Committee and the UK map</h2><span>Required section 4 · Dusk ground</span></header>
+  <div class="frame sec committee" style="padding-bottom:70px">
+    <h2>Committee 2025–2027</h2>
+    <p style="margin-top:14px;font-size:19px;color:var(--light-soft)">Elected by member associations at the 2025 AGM. Every role is unpaid.</p>
+    <div class="cm">
+      <div class="mapcol">
+        <div class="mapbox">
+          <svg viewBox="0 0 320 450" role="img" aria-label="Stylised map of the UK showing two separate layers: seven chapter areas and the committee's seven base cities">
+            <path d="M96 38L128 10L172 18L196 50L178 84L198 112L188 150L210 184L226 224L246 262L272 300L290 336L272 372L234 390L184 390L130 398L88 410L46 426L40 408L76 392L92 372L114 356L96 336L62 330L56 300L74 282L84 252L92 226L112 212L124 190L132 164L138 140L122 120L96 112L80 86Z" fill="#262C78" stroke="#8A93D6" stroke-width="1.5" stroke-linejoin="round"/>
+            <g fill="#F5C400" fill-opacity=".14" stroke="#F5C400" stroke-width="1.4" stroke-dasharray="4 4">
+              <ellipse cx="130" cy="68" rx="46" ry="48"/><ellipse cx="142" cy="196" rx="26" ry="30"/><ellipse cx="192" cy="192" rx="28" ry="38"/><ellipse cx="86" cy="298" rx="28" ry="40"/><ellipse cx="168" cy="290" rx="38" ry="34"/><ellipse cx="102" cy="384" rx="52" ry="24"/><ellipse cx="248" cy="350" rx="40" ry="34"/>
+            </g>
+            <g font-family="Bricolage Grotesque" font-weight="700" font-size="9.5" fill="#F5C400" text-anchor="middle"><text x="130" y="48">Scotland</text><text x="106" y="172">North West</text><text x="226" y="150">Yorkshire &amp; NE</text><text x="60" y="262">Wales</text><text x="176" y="330">Midlands</text><text x="96" y="410">South West</text><text x="250" y="392">London &amp; SE</text></g>
+            <g fill="#F5F6FA" stroke="#1B1F5E" stroke-width="2"><circle cx="118" cy="98" r="5"/><circle cx="150" cy="214" r="5"/><circle cx="176" cy="208" r="5"/><circle cx="156" cy="290" r="5"/><circle cx="104" cy="338" r="5"/><circle cx="126" cy="352" r="5"/><circle cx="240" cy="344" r="5"/></g>
+            <g font-family="Bricolage Grotesque" font-weight="600" font-size="9" fill="#F5F6FA"><text x="126" y="102">Glasgow</text><text x="104" y="226">Manchester</text><text x="182" y="212">Leeds</text><text x="163" y="294">Birmingham</text><text x="62" y="344">Cardiff</text><text x="133" y="360">Bristol</text><text x="214" y="334">London</text></g>
+          </svg>
+        </div>
+        <div class="layers" role="group" aria-label="Map layers"><span class="on">Chapter areas (7)</span><span class="on">Committee cities (7)</span></div>
+        <p class="note" style="color:var(--light-soft);font-size:13.5px;margin-top:10px">Two independent layers. Dashed areas are the 7 chapters. White dots are the committee's UK base cities. No lines or labels join a chapter to a city. Illustrative, not to scale.</p>
+      </div>
+      <div class="roster">
+        <article class="mem"><div class="top"><svg class="av" viewBox="0 0 76 76" aria-hidden="true"><circle cx="38" cy="38" r="38" fill="#B4182D"/><circle cx="38" cy="38" r="38" fill="url(#lattice-sm)"/><text x="38" y="48" text-anchor="middle" font-family="Bricolage Grotesque" font-weight="800" font-size="28" fill="#F5C400">HI</text></svg><div><h3>Haris Iskandar</h3><div class="role">President</div></div></div><div class="route">Kuala Lumpur <svg viewBox="0 0 60 10" aria-hidden="true"><path d="M0 5Q15 -2 30 5T58 5" fill="none" stroke="#F5C400" stroke-width="1.8"/><path d="M54 1l5 4-5 4z" fill="#F5C400"/></svg> London</div><p>Civil engineer, in the UK since 2009. Joined as an Arrival Buddy and never left.</p><q>Every one of us was new here once.</q></article>
+        <article class="mem"><div class="top"><svg class="av" viewBox="0 0 76 76" aria-hidden="true"><circle cx="38" cy="38" r="38" fill="#F5C400"/><circle cx="38" cy="38" r="38" fill="url(#lattice-sm)" opacity=".7"/><text x="38" y="48" text-anchor="middle" font-family="Bricolage Grotesque" font-weight="800" font-size="28" fill="#0B1033">TM</text></svg><div><h3>Tan Mei Ling</h3><div class="role">Vice President</div></div></div><div class="route">Ipoh <svg viewBox="0 0 60 10" aria-hidden="true"><path d="M0 5Q15 -2 30 5T58 5" fill="none" stroke="#F5C400" stroke-width="1.8"/><path d="M54 1l5 4-5 4z" fill="#F5C400"/></svg> Birmingham</div><p>Pharmacist and mother of two. Built the Midlands family programme from scratch.</p><q>Our kids should grow up knowing where their kuih comes from.</q></article>
+        <article class="mem"><div class="top"><svg class="av" viewBox="0 0 76 76" aria-hidden="true"><circle cx="38" cy="38" r="38" fill="#F5F6FA"/><circle cx="38" cy="38" r="38" fill="url(#lattice-sm)" opacity=".9"/><text x="38" y="48" text-anchor="middle" font-family="Bricolage Grotesque" font-weight="800" font-size="28" fill="#1B1F5E">KR</text></svg><div><h3>Kavitha Ramasamy</h3><div class="role">Secretary-General</div></div></div><div class="route">Klang <svg viewBox="0 0 60 10" aria-hidden="true"><path d="M0 5Q15 -2 30 5T58 5" fill="none" stroke="#F5C400" stroke-width="1.8"/><path d="M54 1l5 4-5 4z" fill="#F5C400"/></svg> Manchester</div><p>Solicitor who keeps 42 associations talking to each other.</p><q>A network is only as strong as its group chat.</q></article>
+        <article class="mem"><div class="top"><svg class="av" viewBox="0 0 76 76" aria-hidden="true"><circle cx="38" cy="38" r="38" fill="#0B1033"/><circle cx="38" cy="38" r="38" fill="url(#lattice-sm)"/><text x="38" y="48" text-anchor="middle" font-family="Bricolage Grotesque" font-weight="800" font-size="28" fill="#F5C400">AZ</text></svg><div><h3>Adam Zulkifli</h3><div class="role">Treasurer</div></div></div><div class="route">Kota Bharu <svg viewBox="0 0 60 10" aria-hidden="true"><path d="M0 5Q15 -2 30 5T58 5" fill="none" stroke="#F5C400" stroke-width="1.8"/><path d="M54 1l5 4-5 4z" fill="#F5C400"/></svg> Glasgow</div><p>Accountant and the man behind Scotland's community iftars.</p><q>Every pound we raise goes back to the community.</q></article>
+      </div>
+    </div>
+  </div>
+  <p class="note"><b>Composition.</b> Four of the eight members are shown; the others (Siti Hajar Kamal, Daniel Wong Jun Hao, Arvin Raj Selvam, Jessica Anak Linggi) follow the same pattern. The roster is open: every name, role, route, biography and quote is on the page, with no flip, no accordion and no hidden text. The map is sticky on the left while the roster scrolls. On interaction (hover, focus or tap), a member's base city lights up on the map, and tapping a city lights the member or members with that base. That relationship comes from the content (<code>uk_base</code>). It never joins a chapter to a city. Portraits are monogram roundels with a songket lattice: honest placeholders for people who do not exist, and no uncanny AI faces. Illustrated portraits are a stretch goal. On mobile the map becomes a compact strip above a single-column roster.</p>
+</section>
+
+<!-- ============ PLATE 9 : festival ============ -->
+<section class="plate" aria-labelledby="p9">
+  <header><h2 id="p9">9. Flagship Event, the finale</h2><span>Required section 5 · Night ground</span></header>
+  <div class="frame festival">
+    <svg class="lights" viewBox="0 0 1360 210" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M-20 50Q340 190 680 50Q1020 190 1380 50" fill="none" stroke="#F5C400" stroke-width="1.8" opacity=".7"/>
+      <g fill="#F5C400" opacity=".16"><circle cx="16" cy="71" r="16"/><circle cx="88" cy="94" r="16"/><circle cx="159" cy="111" r="16"/><circle cx="230" cy="122" r="16"/><circle cx="300" cy="127" r="16"/><circle cx="370" cy="127" r="16"/><circle cx="440" cy="122" r="16"/><circle cx="509" cy="111" r="16"/><circle cx="578" cy="94" r="16"/><circle cx="646" cy="71" r="16"/><circle cx="716" cy="71" r="16"/><circle cx="788" cy="94" r="16"/><circle cx="859" cy="111" r="16"/><circle cx="930" cy="122" r="16"/><circle cx="1000" cy="127" r="16"/><circle cx="1070" cy="127" r="16"/><circle cx="1140" cy="122" r="16"/><circle cx="1209" cy="111" r="16"/><circle cx="1278" cy="94" r="16"/><circle cx="1346" cy="71" r="16"/></g>
+      <g fill="#FFE9A8"><circle cx="16" cy="71" r="5"/><circle cx="88" cy="94" r="5"/><circle cx="159" cy="111" r="5"/><circle cx="230" cy="122" r="5"/><circle cx="300" cy="127" r="5"/><circle cx="370" cy="127" r="5"/><circle cx="440" cy="122" r="5"/><circle cx="509" cy="111" r="5"/><circle cx="578" cy="94" r="5"/><circle cx="646" cy="71" r="5"/><circle cx="716" cy="71" r="5"/><circle cx="788" cy="94" r="5"/><circle cx="859" cy="111" r="5"/><circle cx="930" cy="122" r="5"/><circle cx="1000" cy="127" r="5"/><circle cx="1070" cy="127" r="5"/><circle cx="1140" cy="122" r="5"/><circle cx="1209" cy="111" r="5"/><circle cx="1278" cy="94" r="5"/><circle cx="1346" cy="71" r="5"/></g>
+    </svg>
+    <svg style="position:absolute;right:50px;top:130px;z-index:2" width="330" height="520" viewBox="0 0 330 520" aria-hidden="true">
+      <g style="--wau-line:#F5C400"><use href="#wau" x="0" y="0" width="400" height="600" transform="translate(190 120) rotate(-9) scale(.62) translate(-200 -200)"/></g>
+      <path d="M214 288C240 360 130 400 190 470" fill="none" stroke="#F5C400" stroke-width="2.4" stroke-linecap="round"/>
+      <g stroke="#F5C400" stroke-width="2" fill="#F5C400" fill-opacity=".85"><path d="M190 470V486"/><path d="M178 486H202Q210 508 190 514Q170 508 178 486Z"/></g>
+      <g fill="#F5C400" opacity=".9"><ellipse cx="46" cy="330" rx="9" ry="12"/><ellipse cx="86" cy="400" rx="8" ry="11"/><ellipse cx="270" cy="440" rx="9" ry="12"/></g>
+    </svg>
+    <div class="inner">
+      <h2>Festival Rantau 2027</h2>
+      <div style="font-family:var(--display);font-weight:600;font-size:21px;margin-top:14px;color:var(--light-soft)">27th edition · A taste of all 13 states, in one London field.</div>
+      <div class="dates">Sat 12 – Sun 13 June 2027<span>11:00–21:00 both days · Riverside Fields, London (fictional venue)</span></div>
+      <p class="desc">Festival Rantau is the biggest Malaysian festival in Europe. For two days a London field turns into a kampung: a street of food stalls from every state, performers flown in from home, a kids' zone, careers talks and a pasar malam that runs until the lights go down. Everyone is welcome, Malaysian or not.</p>
+      <div class="last"><div><b>7,400</b><span>visitors in 2026</span></div><div><b>58</b><span>food &amp; craft stalls</span></div><div><b>31</b><span>performances</span></div><div><b>120</b><span>volunteers</span></div></div>
+
+      <div class="street">
+        <div class="stall"><svg class="awn" viewBox="0 0 240 62" aria-hidden="true"><g fill="#B4182D"><rect x="0" y="0" width="40" height="44"/><rect x="80" y="0" width="40" height="44"/><rect x="160" y="0" width="40" height="44"/><ellipse cx="20" cy="44" rx="20" ry="16"/><ellipse cx="100" cy="44" rx="20" ry="16"/><ellipse cx="180" cy="44" rx="20" ry="16"/></g><g fill="#F5F6FA"><rect x="40" y="0" width="40" height="44"/><rect x="120" y="0" width="40" height="44"/><rect x="200" y="0" width="40" height="44"/><ellipse cx="60" cy="44" rx="20" ry="16"/><ellipse cx="140" cy="44" rx="20" ry="16"/><ellipse cx="220" cy="44" rx="20" ry="16"/></g></svg><h3>Jalan Makan</h3><p>60 stalls planned for 2027: nasi kandar, laksa Sarawak, satay Kajang, cendol and more.</p></div>
+        <div class="stall"><svg class="awn" viewBox="0 0 240 62" aria-hidden="true"><g fill="#F5C400"><rect x="0" y="0" width="40" height="44"/><rect x="80" y="0" width="40" height="44"/><rect x="160" y="0" width="40" height="44"/><ellipse cx="20" cy="44" rx="20" ry="16"/><ellipse cx="100" cy="44" rx="20" ry="16"/><ellipse cx="180" cy="44" rx="20" ry="16"/></g><g fill="#F5F6FA"><rect x="40" y="0" width="40" height="44"/><rect x="120" y="0" width="40" height="44"/><rect x="200" y="0" width="40" height="44"/><ellipse cx="60" cy="44" rx="20" ry="16"/><ellipse cx="140" cy="44" rx="20" ry="16"/><ellipse cx="220" cy="44" rx="20" ry="16"/></g></svg><h3>Pentas Utama — Main Stage</h3><p>Dikir barat, sape music, Chinese orchestra, bharatanatyam and Malaysian bands.</p></div>
+        <div class="stall"><svg class="awn" viewBox="0 0 240 62" aria-hidden="true"><g fill="#B4182D"><rect x="0" y="0" width="40" height="44"/><rect x="80" y="0" width="40" height="44"/><rect x="160" y="0" width="40" height="44"/><ellipse cx="20" cy="44" rx="20" ry="16"/><ellipse cx="100" cy="44" rx="20" ry="16"/><ellipse cx="180" cy="44" rx="20" ry="16"/></g><g fill="#F5C400"><rect x="40" y="0" width="40" height="44"/><rect x="120" y="0" width="40" height="44"/><rect x="200" y="0" width="40" height="44"/><ellipse cx="60" cy="44" rx="20" ry="16"/><ellipse cx="140" cy="44" rx="20" ry="16"/><ellipse cx="220" cy="44" rx="20" ry="16"/></g></svg><h3>Kampung Kids</h3><p>Wau-making, congkak and batik painting for under-12s.</p></div>
+        <div class="stall"><svg class="awn" viewBox="0 0 240 62" aria-hidden="true"><g fill="#F5F6FA"><rect x="0" y="0" width="40" height="44"/><rect x="80" y="0" width="40" height="44"/><rect x="160" y="0" width="40" height="44"/><ellipse cx="20" cy="44" rx="20" ry="16"/><ellipse cx="100" cy="44" rx="20" ry="16"/><ellipse cx="180" cy="44" rx="20" ry="16"/></g><g fill="#8A93D6"><rect x="40" y="0" width="40" height="44"/><rect x="120" y="0" width="40" height="44"/><rect x="200" y="0" width="40" height="44"/><ellipse cx="60" cy="44" rx="20" ry="16"/><ellipse cx="140" cy="44" rx="20" ry="16"/><ellipse cx="220" cy="44" rx="20" ry="16"/></g></svg><h3>Rantau Talks</h3><p>Careers, homecoming and founder stories in the talks tent.</p></div>
+        <div class="stall"><svg class="awn" viewBox="0 0 240 62" aria-hidden="true"><g fill="#F5C400"><rect x="0" y="0" width="40" height="44"/><rect x="80" y="0" width="40" height="44"/><rect x="160" y="0" width="40" height="44"/><ellipse cx="20" cy="44" rx="20" ry="16"/><ellipse cx="100" cy="44" rx="20" ry="16"/><ellipse cx="180" cy="44" rx="20" ry="16"/></g><g fill="#B4182D"><rect x="40" y="0" width="40" height="44"/><rect x="120" y="0" width="40" height="44"/><rect x="200" y="0" width="40" height="44"/><ellipse cx="60" cy="44" rx="20" ry="16"/><ellipse cx="140" cy="44" rx="20" ry="16"/><ellipse cx="220" cy="44" rx="20" ry="16"/></g></svg><h3>Pasar Malam</h3><p>From 18:00 the stalls light up for a night market under string lights.</p></div>
+      </div>
+
+      <div class="prog">
+        <div>
+          <div class="tabs" role="tablist"><span class="on">Saturday 12 June</span><span>Sunday 13 June</span></div>
+          <ol class="tl">
+            <li class="picked"><time>11:00</time><span>Gates open and Jalan Makan starts serving</span><em>In my day</em></li>
+            <li><time>12:00</time><span>Opening ceremony with kompang and silat</span><em>Add</em></li>
+            <li class="picked"><time>14:00</time><span>Rantau Talks: building a career between two countries</span><em>In my day</em></li>
+            <li><time>16:00</time><span>Sape and dance from Sarawak and Sabah</span><em>Add</em></li>
+            <li class="pm"><time>18:00</time><span>Pasar Malam opens</span><em>Add</em></li>
+            <li class="pm"><time>20:00</time><span>Headline concert</span><em>Add</em></li>
+          </ol>
+        </div>
+        <div>
+          <div class="board">
+            <h3>Tickets</h3>
+            <ul>
+              <li><span>Early bird (until 31 Mar 2027)</span><b>£8</b></li>
+              <li><span>Standard day pass</span><b>£12</b></li>
+              <li><span>Family pass (2 adults + 3 kids)</span><b>£30</b></li>
+              <li><span>Under 12s</span><b>Free</b></li>
+            </ul>
+          </div>
+          <div class="ctas"><a class="btn btn-yellow" href="#">Get early-bird tickets</a><a class="btn btn-line" href="#">Volunteer at the festival</a><a class="btn btn-line" href="#">Apply for a stall</a></div>
+        </div>
+      </div>
+    </div>
+    <svg class="skyline" viewBox="0 0 1360 150" preserveAspectRatio="none" aria-hidden="true"><path d="M0 150V96L70 40L140 96L200 70L270 20L340 70L420 96L500 54L580 96L660 28L740 96L820 60L900 96L980 36L1060 96L1140 56L1220 96L1290 44L1360 96V150Z" fill="#060A22"/><g fill="#F5C400" opacity=".8"><rect x="66" y="96" width="6" height="8"/><rect x="266" y="76" width="6" height="8"/><rect x="656" y="84" width="6" height="8"/><rect x="976" y="88" width="6" height="8"/><rect x="1286" y="90" width="6" height="8"/></g></svg>
+  </div>
+  <p class="note"><b>The finale.</b> The page ends on the Pasar Malam, so the string lights are the moment the page earns. When the section enters view the lights come on in sequence, bulb by bulb (one authored moment, opacity only). The wau flies above the festival and its string comes down to a hanging lantern: the thread's last stop. The highlights are the stalls of the street. Each is an awning (a striped, scalloped stripe) over its text, so they read as Jalan Makan, not as cards. The programme runs on a vertical thread whose colour changes at 18:00, when the pasar malam opens. “Add” builds a private, in-memory “My Festival Day” list (no storage, no data). Tickets are a hawker price board with dotted leaders. Selecting one opens a mock dialog with a clear “Demo only, no purchase” note and a success message. Under 12s stays “Free”, exactly as supplied. The closing lantern walk (Sunday, 19:30) is the last programme item, and in the footer the lanterns rise once.</p>
+</section>
+
+<!-- ============ PLATE 10 : involve + footer ============ -->
+<section class="plate" aria-labelledby="p10">
+  <header><h2 id="p10">10. Join, testimonials and footer</h2><span>Optional content, contact, demo label</span></header>
+  <div class="frame involve">
+    <h2 style="font-size:64px;color:var(--offwhite)">Be part of the network.</h2>
+    <div class="inv">
+      <a href="#"><h3>Become a member</h3><p>Free. Event updates and access to the welfare helpline.</p></a>
+      <a href="#"><h3>Volunteer</h3><p>Help at the festival, mentor a student or join the helpline rota.</p></a>
+      <a href="#"><h3>Affiliate your association</h3><p>Campus or regional group? Join the network.</p></a>
+      <a href="#"><h3>Partner with us</h3><p>Sponsor the festival or a community programme.</p></a>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:64px;margin-top:56px">
+      <figure><blockquote style="font-family:var(--text);font-style:italic;font-size:25px;line-height:1.4;color:var(--offwhite)">“I landed in Leeds knowing nobody. Within a week my buddy had shown me the halal butcher and the best mamak in town.”</blockquote><figcaption style="margin-top:12px;font-family:var(--display);font-weight:600;color:var(--yellow)">Aina, 19 · First-year student, Leeds (fictional)</figcaption></figure>
+      <figure style="margin-top:44px"><blockquote style="font-family:var(--text);font-style:italic;font-size:25px;line-height:1.4;color:var(--offwhite)">“Festival Rantau is the one weekend a year my kids hear Bahasa all day. It feels like balik kampung.”</blockquote><figcaption style="margin-top:12px;font-family:var(--display);font-weight:600;color:var(--yellow)">Ravi, 42 · Parent, Manchester (fictional)</figcaption></figure>
+    </div>
+    <div class="foot">
+      <div><div class="big">Rantau <i>UK</i></div><p style="margin-top:18px;font-size:19px;color:var(--offwhite)">Far from home, close at heart.</p></div>
+      <div><h4>Contact</h4><ul><li>hello@rantau-uk.example</li><li>festival@rantau-uk.example</li><li>Helpline: +44 20 0000 0000 (sample number)</li><li>[Sample] 12 Example Street, London WC1A 0AA</li></ul></div>
+      <div><h4>Social (demo links)</h4><ul><li>Instagram @rantau_uk_demo</li><li>TikTok @rantau_uk_demo</li><li>Facebook Rantau UK (demo)</li><li>LinkedIn rantau-uk-demo</li></ul></div>
+    </div>
+    <div class="legal"><span>© 2027 Rantau UK — a fictional organisation created for the WEB '26 hackathon. Demo content only.</span><span>Demo content — fictional organisation</span></div>
+  </div>
+  <p class="note"><b>Composition.</b> The involve row is four ruled columns that link to a mock-form dialog (<code>#join</code>, <code>#volunteer</code>, <code>#stalls</code>, <code>#tickets</code> are real anchors). The two testimonials are staggered, set large in Literata italic. The footer carries the full contact block, social handles as text linked to <code>#</code>, the supplied footer sentence, and the demo label again.</p>
+</section>
+
+<!-- ============ PLATE 11 : spec ============ -->
+<section class="plate" aria-labelledby="p11">
+  <header><h2 id="p11">11. Interaction, responsive and performance principles</h2><span>How it will behave</span></header>
+  <div class="frame spec">
+    <div>
+      <h3>Motion</h3>
+      <ul>
+        <li><b>One authored moment per section</b>, not a scatter of effects: the wau and string (hero and History), the knots (History), the lights (festival).</li>
+        <li><b>Scroll thread.</b> One passive scroll listener, throttled with requestAnimationFrame, writes one CSS variable. Everything moves with transform or opacity.</li>
+        <li><b>Seams.</b> The page colour interpolates in OKLab between plateaus. Text never sits inside a blend.</li>
+        <li><b>Count-ups</b> run once, on first view, and show the final number without JavaScript.</li>
+        <li><b>Reduced motion.</b> The wau is static, the string is a plain line, lights are already on and every number is final.</li>
+        <li><b>Ease.</b> Exponential ease-out, 400 to 700 ms, always from a visible default state.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Responsive</h3>
+      <ul>
+        <li><b>Desktop (1200 and up).</b> Twelve columns, asymmetric. The map is sticky beside the roster.</li>
+        <li><b>Tablet (768 to 1199).</b> Two columns, smaller wau, a compact header menu below 1000.</li>
+        <li><b>Mobile (below 768).</b> A single column. The string becomes a slim left rail with a small wau as the progress marker, and no large path animation. Timeline entries stack beside the rail. The map is a compact strip with a city list under it.</li>
+        <li>Type uses clamp(). Targets are at least 44px. No horizontal scrolling at 320px.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Performance and accessibility</h3>
+      <ul>
+        <li>Static HTML from <code>content.json</code>. Inline critical CSS. One small deferred script.</li>
+        <li>Inline SVG for the wau, map and illustrations. No photographs are required.</li>
+        <li>Two variable fonts, Latin subsets, preloaded, font-display: swap.</li>
+        <li>All text tested AA or better (see the palette). Visible focus. Skip link. One h1. Landmarks.</li>
+        <li>Decorative SVG is hidden from assistive technology. The map has a text list.</li>
+        <li>Mock dialogs use native <code>&lt;dialog&gt;</code> with focus return and Escape.</li>
+        <li>No content depends on motion or hover.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>

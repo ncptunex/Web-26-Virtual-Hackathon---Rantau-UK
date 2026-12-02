@@ -1,0 +1,68 @@
+---
+import { content } from '../data/content';
+const { optional_extras: extras } = content;
+const ids: Record<string, string> = { 'Become a member': 'member', Volunteer: 'volunteer' };
+---
+
+<section id="join" class="join section dark" data-theme="dark" aria-labelledby="join-title">
+  <i class="thread" aria-hidden="true"></i>
+  <div class="wrap">
+    <h2 id="join-title">Get involved</h2>
+    <ul class="inv">
+      {extras.get_involved.map((g) => (
+        <li id={ids[g.title]}>
+          <a href="#join" data-mock={g.title} data-detail={g.body}>
+            <h3>{g.title}</h3>
+            <p>{g.body}</p>
+            <span class="go" aria-hidden="true"></span>
+          </a>
+        </li>
+      ))}
+    </ul>
+
+    <h3 class="sr-only">Testimonials</h3>
+    <div class="voices">
+      {extras.testimonials.map((t) => (
+        <figure>
+          <blockquote><p>{t.quote}</p></blockquote>
+          <figcaption>{t.name} · {t.context}</figcaption>
+        </figure>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .join { background: var(--night); padding-bottom: calc(var(--sec-y) * 0.6); }
+  h2 { font-size: clamp(2.4rem, 6.4vw, 4rem); letter-spacing: -0.035em; }
+  .inv { display: grid; grid-template-columns: 1fr; margin-top: 36px; border-top: 1.5px solid rgba(201, 207, 234, 0.35); }
+  .inv li { border-bottom: 1.5px solid rgba(201, 207, 234, 0.25); scroll-margin-top: calc(var(--chrome-h) + 12px); }
+  .inv a { position: relative; display: block; padding: 26px 40px 30px 0; text-decoration: none; transition: background-color 0.3s var(--ease); }
+  .inv a:hover { background: rgba(245, 196, 0, 0.06); }
+  .inv h3 { font-size: clamp(1.6rem, 3vw, 1.9rem); letter-spacing: -0.03em; color: var(--yellow); }
+  .inv p { margin-top: 10px; font-size: 1rem; color: var(--light-soft); max-width: 30ch; }
+  .go {
+    position: absolute; right: 6px; top: 34px; width: 12px; height: 12px;
+    border-top: 3px solid var(--yellow); border-right: 3px solid var(--yellow); transform: rotate(45deg);
+    transition: transform 0.3s var(--ease);
+  }
+  .inv a:hover .go { transform: translateX(4px) rotate(45deg); }
+
+  .voices { display: grid; gap: 44px; margin-top: clamp(52px, 8vw, 80px); }
+  blockquote p { font: italic 400 clamp(1.3rem, 2.6vw, 1.6rem)/1.4 var(--text); color: var(--offwhite); max-width: 34ch; }
+  blockquote p::before { content: '“'; }
+  blockquote p::after { content: '”'; }
+  figcaption { margin-top: 12px; font: 600 0.9375rem var(--display); color: var(--yellow); }
+
+  @media (min-width: 700px) {
+    .inv { grid-template-columns: repeat(2, 1fr); }
+    .inv li:nth-child(even) a { padding-left: 28px; border-left: 1.5px solid rgba(201, 207, 234, 0.25); }
+    .voices { grid-template-columns: 1fr 1fr; gap: 64px; }
+    .voices figure:nth-child(2) { margin-top: 44px; }
+  }
+  @media (min-width: 1100px) {
+    .inv { grid-template-columns: repeat(4, 1fr); }
+    .inv li { border-bottom: 0; }
+    .inv li + li a { padding-left: 28px; border-left: 1.5px solid rgba(201, 207, 234, 0.25); }
+  }
+</style>

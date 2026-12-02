@@ -1,0 +1,85 @@
+---
+import { content, initials } from '../data/content';
+import UkMap from './UkMap.astro';
+const { committee, about } = content;
+// monogram roundel palettes: [background, letters]
+const palettes: [string, string][] = [
+  ['#b4182d', '#f5c400'],
+  ['#f5c400', '#0b1033'],
+  ['#f5f6fa', '#1b1f5e'],
+  ['#0b1033', '#f5c400'],
+];
+---
+
+<section id="committee" class="committee section dark" data-theme="dark" aria-labelledby="committee-title">
+  <i class="thread" aria-hidden="true"></i>
+  <div class="wrap">
+    <h2 id="committee-title">Committee <span>{committee.term}</span></h2>
+    <p class="intro">{committee.intro}</p>
+
+    <div class="cm">
+      <div class="mapcol"><UkMap chapters={about.chapters} members={committee.members} /></div>
+
+      <ul class="roster">
+        {committee.members.map((m, i) => {
+          const [bg, fg] = palettes[i % palettes.length]!;
+          return (
+            <li class="mem" data-base={m.uk_base}>
+              <div class="top">
+                <svg class="av" viewBox="0 0 76 76" aria-hidden="true" focusable="false">
+                  <circle cx="38" cy="38" r="37" fill={bg} stroke="rgba(201,207,234,.55)" stroke-width="1.5"></circle>
+                  <circle cx="38" cy="38" r="37" fill="url(#lattice-sm)"></circle>
+                  <text x="38" y="48" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="28" fill={fg}>{initials(m.name)}</text>
+                </svg>
+                <div>
+                  <h3>{m.name}</h3>
+                  <p class="role">{m.role}</p>
+                </div>
+              </div>
+              <p class="route">
+                <span>{m.hometown}</span>
+                <svg viewBox="0 0 60 10" aria-label="to" role="img"><path d="M0 5Q15 -2 30 5T58 5" fill="none" stroke="currentColor" stroke-width="1.8"></path><path d="M54 1l5 4-5 4z" fill="currentColor"></path></svg>
+                <span>{m.uk_base}</span>
+              </p>
+              <p class="bio">{m.bio}</p>
+              <blockquote><p>{m.quote}</p></blockquote>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .committee { background: var(--dusk); --ink-soft: var(--light-soft); }
+  h2 { font-size: clamp(2.4rem, 6.4vw, 4rem); letter-spacing: -0.035em; }
+  h2 span { color: var(--yellow); white-space: nowrap; }
+  .intro { margin-top: 16px; font-size: clamp(1.05rem, 2vw, 1.2rem); color: var(--light-soft); }
+  .cm { display: grid; gap: 48px; margin-top: clamp(40px, 6vw, 56px); }
+  .mapcol { max-width: 440px; width: 100%; }
+  .roster { display: grid; grid-template-columns: 1fr; }
+  .mem {
+    padding: 26px 0 30px; border-top: 1.5px solid rgba(201, 207, 234, 0.35);
+    transition: background-color 0.3s var(--ease);
+  }
+  .mem.is-lit { background: rgba(245, 196, 0, 0.09); box-shadow: -14px 0 0 rgba(245, 196, 0, 0.09), 14px 0 0 rgba(245, 196, 0, 0.09); }
+  .top { display: flex; gap: 18px; align-items: center; }
+  .av { width: 76px; height: 76px; flex: none; }
+  h3 { font-size: 1.7rem; letter-spacing: -0.025em; line-height: 1.05; }
+  .role { margin-top: 5px; font: 600 0.9375rem/1.2 var(--display); color: var(--yellow); }
+  .route { display: flex; align-items: center; gap: 10px; margin-top: 16px; font: 600 0.9rem/1.3 var(--display); color: var(--light-soft); flex-wrap: wrap; }
+  .route svg { width: 56px; height: 10px; color: var(--yellow); flex: none; }
+  .bio { margin-top: 10px; font-size: 1rem; line-height: 1.5; color: var(--light-soft); }
+  blockquote p { margin-top: 12px; font-style: italic; font-size: 1.1rem; line-height: 1.4; color: var(--offwhite); }
+  blockquote p::before { content: '“'; }
+  blockquote p::after { content: '”'; }
+
+  @media (min-width: 700px) {
+    .roster { grid-template-columns: 1fr 1fr; column-gap: 44px; }
+  }
+  @media (min-width: 1100px) {
+    .cm { grid-template-columns: minmax(300px, 400px) 1fr; column-gap: 72px; align-items: start; }
+    .mapcol { position: sticky; top: calc(var(--chrome-h) + 24px); }
+  }
+</style>

@@ -1,0 +1,65 @@
+---
+import { content } from '../data/content';
+import Spot from './Spot.astro';
+const { history } = content;
+---
+
+<section id="history" class="history section light" data-theme="light" aria-labelledby="history-title">
+  <i class="thread" aria-hidden="true"></i>
+  <div class="wrap">
+    <h2 id="history-title">{history.intro}</h2>
+    <div class="timeline">
+      <i class="thread spine" aria-hidden="true"></i>
+      <ol>
+      {history.milestones.map((m, i) => (
+        <li class:list={['item', i % 2 === 0 ? 'left' : 'right']} data-milestone>
+          <i class="node" aria-hidden="true"></i>
+          <article class="txt">
+            <h3><span class="yr">{m.year}</span><span class="sr-only">: </span><span class="ttl">{m.title}</span></h3>
+            <p>{m.body}</p>
+          </article>
+          <div class="spot"><Spot year={m.year} /></div>
+        </li>
+      ))}
+      </ol>
+    </div>
+  </div>
+</section>
+
+<style>
+  .history { background: var(--gold); }
+  h2 { font-size: clamp(2.2rem, 6vw, 4rem); letter-spacing: -0.035em; line-height: 1.02; max-width: 18ch; }
+  .timeline { position: relative; margin-top: clamp(48px, 7vw, 72px); }
+  .spine { display: none; }
+  .item { position: relative; display: grid; gap: 18px; margin-bottom: clamp(56px, 9vw, 88px); }
+  .item:last-child { margin-bottom: 0; }
+  .yr {
+    display: block; font: 800 clamp(3.6rem, 13vw, 6rem)/0.85 var(--display); letter-spacing: -0.045em;
+    font-variant-numeric: tabular-nums;
+  }
+  .ttl { display: block; margin-top: 14px; font: 800 clamp(1.45rem, 4.2vw, 1.9rem)/1.06 var(--display); letter-spacing: -0.02em; }
+  .txt p { margin-top: 12px; font-size: 1.0625rem; }
+  .spot svg { width: min(260px, 70%); height: auto; }
+  .node {
+    position: absolute; top: 14px; width: 20px; height: 20px;
+    left: calc(var(--rail-x) - var(--pad-l) - 10px);
+    background: var(--gold); border: 3px solid var(--ruby); transform: rotate(45deg);
+    transition: background-color 0.5s var(--ease), transform 0.5s var(--ease);
+  }
+  .item.is-lit .node { background: var(--ruby); transform: rotate(45deg) scale(1.15); }
+
+  @media (min-width: 900px) {
+    /* the string leaves the left gutter and becomes the spine of the timeline */
+    .history > .thread { display: none; }
+    .spine { display: block; left: calc(50% - 12px); top: -8px; bottom: -8px; }
+    .item { grid-template-columns: 1fr 1fr; column-gap: clamp(80px, 11vw, 150px); align-items: start; }
+    .item .txt, .item .spot { padding: 0; }
+    .item.left .txt { grid-column: 1; text-align: right; justify-self: end; }
+    .item.left .txt p { margin-left: auto; }
+    .item.left .spot { grid-column: 2; grid-row: 1; padding-top: 18px; }
+    .item.right .txt { grid-column: 2; }
+    .item.right .spot { grid-column: 1; grid-row: 1; justify-self: end; padding-top: 18px; }
+    .spot svg { width: min(260px, 100%); }
+    .node { left: calc(50% - 10px); top: 18px; }
+  }
+</style>

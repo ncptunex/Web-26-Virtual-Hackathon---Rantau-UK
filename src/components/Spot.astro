@@ -1,0 +1,103 @@
+---
+// Spot illustrations for the History timeline.
+// 1998, 2006 and 2023 are detailed; the other five are simple geometric marks.
+// One style: ruby line, warm paper, navy and wau-yellow fills.
+interface Props { year: number }
+const { year } = Astro.props;
+const paper = '#f8ecbd';
+const dots = Array.from({ length: 42 }, (_, i) => {
+  const a = (i / 42) * Math.PI * 2 - Math.PI / 2;
+  return { x: +(130 + Math.cos(a) * 66).toFixed(1), y: +(85 + Math.sin(a) * 66).toFixed(1) };
+});
+const bulbs = [0.08, 0.22, 0.36, 0.5, 0.64, 0.78, 0.92].map((t) => ({
+  x: +(260 * t).toFixed(1),
+  y: +((1 - t) * (1 - t) * 18 + 2 * (1 - t) * t * 64 + t * t * 18 + 6).toFixed(1),
+}));
+---
+
+<svg
+  viewBox="0 0 260 170" fill="none" stroke="#b4182d" stroke-width="2.6"
+  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"
+>
+  {year === 1998 && (
+    <g>
+      <path d="M16 142H244"></path>
+      <path d="M46 142L42 166M214 142L218 166"></path>
+      <rect x="46" y="30" width="112" height="84" rx="8" fill={paper}></rect>
+      <rect x="58" y="42" width="88" height="58" rx="4" fill="#0b1033" stroke="none"></rect>
+      <rect x="70" y="56" width="38" height="26" rx="2" stroke="#f5c400"></rect>
+      <path d="M70 58L89 73L108 58" stroke="#f5c400"></path>
+      <path d="M118 60H136M118 70H132M118 80H136" stroke="#f5c400" stroke-width="2"></path>
+      <path d="M86 114V126M118 114V126"></path>
+      <path d="M72 126H132"></path>
+      <rect x="58" y="130" width="88" height="12" rx="2" fill={paper}></rect>
+      <path d="M68 136H136" stroke-dasharray="2 5"></path>
+      <rect x="180" y="104" width="32" height="38" rx="4" fill="#f5c400"></rect>
+      <path d="M212 112H224Q233 123 224 134H212"></path>
+      <path d="M190 94Q184 84 192 76M202 94Q196 84 204 76" stroke-width="2"></path>
+    </g>
+  )}
+  {year === 2001 && (
+    <g>
+      <path d="M8 36Q130 98 252 36"></path>
+      <path d="M32 50l10 26 14-22zM76 63l10 26 14-22zM120 70l10 26 14-22zM160 70l-10 26-14-22zM204 63l-10 26-14-22zM246 50l-10 26-14-22z" fill="#f5c400"></path>
+      <path d="M76 63l10 26 14-22zM160 70l-10 26-14-22zM246 50l-10 26-14-22z" fill="#0b1033"></path>
+    </g>
+  )}
+  {year === 2006 && (
+    <g>
+      <g transform="translate(62 2) scale(.37)">
+        <path d="M96 38L128 10L172 18L196 50L178 84L198 112L188 150L210 184L226 224L246 262L272 300L290 336L272 372L234 390L184 390L130 398L88 410L46 426L40 408L76 392L92 372L114 356L96 336L62 330L56 300L74 282L84 252L92 226L112 212L124 190L132 164L138 140L122 120L96 112L80 86Z" fill={paper} stroke-width="7"></path>
+        <path d="M240 344L150 214M240 344L156 290M240 344L118 98" stroke-dasharray="6 12" stroke-width="6"></path>
+        <g fill="#0b1033" stroke="none"><circle cx="118" cy="98" r="9"></circle><circle cx="150" cy="214" r="9"></circle><circle cx="156" cy="290" r="9"></circle></g>
+        <circle cx="240" cy="344" r="13" fill="#b4182d" stroke="none"></circle>
+      </g>
+    </g>
+  )}
+  {year === 2012 && (
+    <g>
+      <path d="M80 100A30 30 0 0 1 110 130M80 74A56 56 0 0 1 136 130M80 48A82 82 0 0 1 162 130" stroke-width="3.4"></path>
+      <path d="M80 118l12 12-12 12-12-12z" fill="#0b1033"></path>
+      <path d="M186 130h30M186 100h18" stroke="#0b1033" stroke-width="2.4"></path>
+    </g>
+  )}
+  {year === 2017 && (
+    <g>
+      <path d="M100 38l44 47-44 47-44-47z" fill="#0b1033"></path>
+      <path d="M190 55l30 30-30 30-30-30z" fill="#f5c400"></path>
+      <path d="M144 85H160" stroke-dasharray="2 6"></path>
+      <path d="M100 66l16 19-16 19-16-19z" fill="none" stroke="#f5c400" stroke-width="2"></path>
+    </g>
+  )}
+  {year === 2020 && (
+    <g>
+      {[0, 1, 2].flatMap((r) => [0, 1, 2].map((c) => (
+        <g>
+          <rect x={46 + c * 62} y={14 + r * 50} width="54" height="42" rx="4" fill={r === 1 && c === 1 ? '#f5c400' : paper}></rect>
+          <path d={`M${73 + c * 62} ${28 + r * 50}l7 7-7 7-7-7z`} fill={r === 1 && c === 1 ? '#0b1033' : '#b4182d'} stroke="none"></path>
+        </g>
+      )))}
+    </g>
+  )}
+  {year === 2023 && (
+    <g>
+      <path d="M0 18Q130 110 260 18" stroke-width="2"></path>
+      {bulbs.map((b) => <circle cx={b.x} cy={b.y} r="4.5" fill="#f5c400"></circle>)}
+      <path d="M0 140H260"></path>
+      <path d="M14 140L58 86L102 140Z" fill="#f5c400"></path>
+      <path d="M58 86V140M36 113L58 140M80 113L58 140" stroke-width="2"></path>
+      <path d="M92 140L146 62L200 140Z" fill="#0b1033"></path>
+      <path d="M146 62V140M119 101L146 140M173 101L146 140" stroke="#f5c400" stroke-width="2"></path>
+      <path d="M146 62V48" stroke-width="2"></path><path d="M146 48l14 5-14 5z" fill="#b4182d"></path>
+      <path d="M190 140L224 96L258 140Z" fill={paper}></path>
+      <path d="M224 96V140" stroke-width="2"></path>
+      <path d="M4 150H256M20 160H240" stroke-width="2" opacity=".5"></path>
+    </g>
+  )}
+  {year === 2026 && (
+    <g>
+      {dots.map((d) => <circle cx={d.x} cy={d.y} r="3.2" fill="#b4182d" stroke="none"></circle>)}
+      <svg x="92" y="47" width="76" height="76" viewBox="0 0 400 400" stroke="none" style="--wau-line:#0b1033"><use href="#wau-body" width="400" height="400"></use></svg>
+    </g>
+  )}
+</svg>

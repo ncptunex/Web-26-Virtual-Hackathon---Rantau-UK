@@ -1,0 +1,249 @@
+---
+import { content } from '../data/content';
+import { countSpec } from '../data/content';
+const { flagship_event: f } = content;
+
+// String lights: two swags along quadratic curves; bulbs are computed, not hand-placed.
+const P0 = [-20, 50], C = [340, 190], P1 = [680, 50];
+const ts = [0.05, 0.15, 0.25, 0.35, 0.45, 0.55, 0.65, 0.75, 0.85, 0.95];
+const bulbs = [0, 700].flatMap((dx, h) =>
+  ts.map((t, i) => ({
+    x: +(((1 - t) ** 2 * P0[0]! + 2 * (1 - t) * t * C[0]! + t ** 2 * P1[0]!) + dx).toFixed(1),
+    y: +(((1 - t) ** 2 * P0[1]! + 2 * (1 - t) * t * C[1]! + t ** 2 * P1[1]!) + 8).toFixed(1),
+    i: h * ts.length + i,
+  })),
+);
+
+const awnings: [string, string][] = [
+  ['#b4182d', '#f5f6fa'], ['#f5c400', '#f5f6fa'], ['#b4182d', '#f5c400'], ['#f5f6fa', '#8a93d6'], ['#f5c400', '#b4182d'],
+];
+const stripes = [0, 1, 2, 3, 4, 5];
+const icons = [
+  '<path d="M6 22H42C42 34 34 42 24 42C14 42 6 34 6 22Z"/><path d="M16 14L32 4M22 14L38 6"/>',
+  '<path d="M24 6a6 10 0 0 1 6 10v8a6 10 0 0 1-12 0v-8a6 10 0 0 1 6-10Z"/><path d="M12 22a12 12 0 0 0 24 0M24 34V42M16 42H32"/>',
+  '<path d="M24 4L40 22L24 36L8 22Z"/><path d="M24 36V46M24 10V30M11 22H37"/>',
+  '<path d="M6 10H42V30H22L12 40V30H6Z"/>',
+  '<path d="M16 8H32M18 8C8 18 8 32 18 40H30C40 32 40 18 30 8M24 4V8M24 40V46M18 24H30"/>',
+];
+const isPm = (time: string) => time >= '18:00';
+---
+
+<section id="festival" class="festival section dark" data-theme="dark" aria-labelledby="festival-title">
+  <i class="thread" aria-hidden="true"></i>
+
+  <svg class="lights" data-lights viewBox="0 0 1360 210" preserveAspectRatio="xMidYMin slice" aria-hidden="true" focusable="false">
+    <path d="M-20 50Q340 190 680 50Q1020 190 1380 50" fill="none" stroke="#f5c400" stroke-width="1.8" opacity=".7"></path>
+    {bulbs.map((b) => <circle class="glow" cx={b.x} cy={b.y} r="17" fill="#f5c400" style={`--i:${b.i}`}></circle>)}
+    {bulbs.map((b) => <circle class="bulb" cx={b.x} cy={b.y} r="5" fill="#ffe9a8" style={`--i:${b.i}`}></circle>)}
+  </svg>
+
+  <svg class="decor" viewBox="0 0 330 520" aria-hidden="true" focusable="false">
+    <g class="kite"><use href="#wau" width="400" height="600" transform="translate(190 120) rotate(-9) scale(.62) translate(-200 -200)" style="--wau-line:#f5c400"></use></g>
+    <path d="M214 288C240 360 130 400 190 470" fill="none" stroke="#f5c400" stroke-width="2.4" stroke-linecap="round"></path>
+    <g stroke="#f5c400" stroke-width="2" fill="#f5c400" fill-opacity=".85"><path d="M190 470V486"></path><path d="M178 486H202Q210 508 190 514Q170 508 178 486Z"></path></g>
+    <g fill="#f5c400" opacity=".9"><ellipse cx="46" cy="330" rx="9" ry="12"></ellipse><ellipse cx="86" cy="400" rx="8" ry="11"></ellipse><ellipse cx="270" cy="440" rx="9" ry="12"></ellipse></g>
+  </svg>
+
+  <div class="wrap">
+    <h2 id="festival-title">{f.name}</h2>
+    <p class="sub">{f.edition} · {f.tagline}</p>
+    <p class="dates">
+      <time datetime={`${f.dates.start}/${f.dates.end}`}>{f.dates.display}</time>
+      <span>{f.hours} · {f.venue}</span>
+    </p>
+    <p class="desc">{f.description}</p>
+
+    <ul class="last" aria-label="Festival Rantau last year in numbers">
+      {f.last_year.map((s) => {
+        const spec = countSpec(s.value);
+        return <li><b data-count={spec?.n} data-suffix={spec?.suffix}>{s.value}</b><span>{s.label}</span></li>;
+      })}
+    </ul>
+
+    <ul class="street" aria-label="Festival highlights">
+      {f.highlights.map((h, i) => {
+        const [a, b] = awnings[i % awnings.length]!;
+        return (
+          <li class="stall">
+            <svg class="awn" viewBox="0 0 240 62" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+              {stripes.map((s) => (
+                <g fill={s % 2 === 0 ? a : b}>
+                  <rect x={s * 40} y="0" width="40.5" height="44"></rect>
+                  <ellipse cx={s * 40 + 20} cy="44" rx="20" ry="16"></ellipse>
+                </g>
+              ))}
+            </svg>
+            <svg class="ic" viewBox="0 0 48 48" aria-hidden="true" focusable="false" set:html={icons[i] ?? ''} />
+            <h3>{h.title}</h3>
+            <p>{h.body}</p>
+          </li>
+        );
+      })}
+    </ul>
+
+    <div class="prog">
+      <div class="days" data-programme>
+        <h3 class="sec-title">Programme</h3>
+        <div class="tabs" role="tablist" aria-label="Festival days">
+          {f.programme.map((d, di) => (
+            <button type="button" role="tab" id={`tab-${di}`} aria-controls={`panel-${di}`} aria-selected={di === 0 ? 'true' : 'false'} tabindex={di === 0 ? 0 : -1} data-tab={di}>{d.day}</button>
+          ))}
+        </div>
+        {f.programme.map((d, di) => (
+          <div class="panel" role="tabpanel" id={`panel-${di}`} aria-labelledby={`tab-${di}`} data-panel={di} data-day={d.day}>
+            <h4 class="day-title">{d.day}</h4>
+            <ol class="tl">
+              {d.items.map((it, ii) => (
+                <li class:list={{ pm: isPm(it.time) }} data-item={`${di}-${ii}`} data-time={it.time} data-title={it.title}>
+                  <time>{it.time}</time>
+                  <span class="what">{it.title}</span>
+                  <button type="button" class="add" aria-pressed="false">
+                    <span class="lbl">Add</span><span class="sr-only"> {it.title} to my festival day</span>
+                  </button>
+                </li>
+              ))}
+            </ol>
+          </div>
+        ))}
+        <div class="mine" data-mine>
+          <h3>My Festival Day</h3>
+          <p class="empty" data-mine-empty>Add programme items to plan your day. The list stays on this page and is not saved or sent anywhere.</p>
+          <div data-mine-list></div>
+          <button type="button" class="clear" data-mine-clear hidden>Clear my day</button>
+        </div>
+      </div>
+
+      <div class="buy">
+        <div class="board" id="tickets">
+          <h3>Tickets</h3>
+          <ul>
+            {f.tickets.map((t) => (
+              <li>
+                <button type="button" class="ticket" data-mock={`Tickets`} data-detail={`${t.type}: ${t.price}`}>
+                  <span class="t">{t.type}</span><i aria-hidden="true"></i><b>{t.price}</b>
+                  <span class="sr-only"> (choose, demo only)</span>
+                </button>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div class="ctas" id="stalls">
+          {f.ctas.map((c, i) => (
+            <a class:list={['btn', i === 0 ? 'btn-yellow' : 'btn-line']} href={c.href} data-mock={c.href === '#stalls' ? c.label : undefined}>{c.label}</a>
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <svg class="skyline" viewBox="0 0 1360 150" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+    <path d="M0 150V96L70 40L140 96L200 70L270 20L340 70L420 96L500 54L580 96L660 28L740 96L820 60L900 96L980 36L1060 96L1140 56L1220 96L1290 44L1360 96V150Z" fill="#060a22"></path>
+    <g fill="#f5c400" opacity=".8"><rect x="66" y="96" width="6" height="8"></rect><rect x="266" y="76" width="6" height="8"></rect><rect x="656" y="84" width="6" height="8"></rect><rect x="976" y="88" width="6" height="8"></rect><rect x="1286" y="90" width="6" height="8"></rect></g>
+  </svg>
+</section>
+
+<style>
+  .festival {
+    background: var(--night); --ink-soft: var(--light-soft);
+    padding-top: calc(var(--sec-y) + clamp(70px, 9vw, 130px));
+    padding-bottom: calc(var(--sec-y) + clamp(80px, 12vw, 170px));
+  }
+  .lights { position: absolute; top: 0; left: 0; width: 100%; height: clamp(120px, 15.4vw, 210px); }
+  .skyline { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: clamp(70px, 11vw, 150px); pointer-events: none; }
+  .decor { display: none; }
+
+  /* string lights come on once, bulb by bulb */
+  @media (prefers-reduced-motion: no-preference) {
+    :global(html.js) .lights:not(.is-on) .bulb, :global(html.js) .lights:not(.is-on) .glow { opacity: 0; }
+    .lights.is-on .bulb, .lights.is-on .glow { animation: on 0.7s var(--ease) backwards; animation-delay: calc(var(--i) * 60ms); }
+    @keyframes on { from { opacity: 0; } }
+  }
+  .glow { opacity: 0.16; }
+
+  h2 { font-size: clamp(2.7rem, 9.4vw, 6rem); line-height: 0.93; letter-spacing: -0.04em; color: var(--yellow); max-width: 12ch; }
+  .sub { margin-top: 16px; font: 600 clamp(1.05rem, 2vw, 1.3rem)/1.35 var(--display); color: var(--light-soft); max-width: none; }
+  .dates { margin-top: 24px; font: 700 clamp(1.4rem, 3vw, 1.75rem)/1.2 var(--display); letter-spacing: -0.02em; }
+  .dates span { display: block; margin-top: 6px; font-weight: 600; font-size: 1.05rem; color: var(--light-soft); letter-spacing: 0; }
+  .desc { margin-top: 24px; font-size: 1.1875rem; color: var(--light-soft); max-width: 54ch; }
+
+  .last { display: flex; flex-wrap: wrap; gap: 26px 52px; margin-top: 42px; }
+  .last b { display: block; font: 800 clamp(2.6rem, 6vw, 3.5rem)/0.95 var(--display); letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
+  .last span { font: 600 0.9375rem var(--display); color: var(--light-soft); }
+
+  .street { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 40px 18px; margin-top: clamp(52px, 7vw, 68px); }
+  .awn { width: 100%; height: 50px; }
+  .ic { width: 34px; height: 34px; margin-top: 16px; fill: none; stroke: var(--yellow); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .stall h3 { font-size: 1.55rem; letter-spacing: -0.025em; margin: 10px 0 8px; line-height: 1.05; }
+  .stall p { font-size: 1rem; color: var(--light-soft); line-height: 1.5; }
+
+  .prog { display: grid; gap: 56px; margin-top: clamp(64px, 8vw, 88px); }
+  .sec-title { font-size: 1.9rem; letter-spacing: -0.03em; margin-bottom: 18px; }
+  .tabs { display: none; gap: 10px; flex-wrap: wrap; margin-bottom: 18px; }
+  :global(html.js) .tabs { display: flex; }
+  .tabs button {
+    min-height: 46px; padding: 10px 18px; border: 2px solid var(--light-soft); background: transparent; border-radius: 2px;
+    font: 700 0.95rem/1.1 var(--display); color: var(--offwhite); transition: background-color 0.2s, color 0.2s;
+  }
+  .tabs button[aria-selected='true'] { background: var(--yellow); color: var(--navy); border-color: var(--yellow); }
+  .panel[hidden] { display: none; }
+  .day-title { font: 800 1.35rem/1.1 var(--display); letter-spacing: -0.02em; margin: 22px 0 6px; }
+  :global(html.js) .day-title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); margin: -1px; }
+  .tl { position: relative; padding-left: 40px; }
+  .tl li { position: relative; display: grid; grid-template-columns: 58px 1fr auto; gap: 8px 14px; padding: 12px 0; align-items: baseline; --seg: var(--light-soft); }
+  .tl li.pm { --seg: var(--yellow); }
+  .tl li::before {
+    content: ''; position: absolute; left: -36px; top: 19px; width: 11px; height: 11px;
+    background: var(--night); border: 2.5px solid var(--seg); transform: rotate(45deg);
+  }
+  .tl li.pm::before { background: var(--yellow); }
+  .tl li:not(:last-child)::after { content: ''; position: absolute; left: -32px; top: 34px; bottom: -8px; width: 3px; background: var(--seg); }
+  .tl time { font: 800 1.15rem var(--display); font-variant-numeric: tabular-nums; }
+  .what { font-size: 1.0625rem; line-height: 1.4; }
+  .add { display: none; }
+  :global(html.js) .add {
+    display: inline-flex; align-items: center; min-height: 44px; padding: 6px 14px; border: 1.5px solid var(--light-soft); border-radius: 2px;
+    background: transparent; font: 700 0.8125rem/1 var(--display); color: var(--offwhite); white-space: nowrap;
+    transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+  }
+  .add[aria-pressed='true'] { background: var(--yellow); color: var(--navy); border-color: var(--yellow); }
+
+  .mine { margin-top: 36px; padding-top: 22px; border-top: 1.5px solid rgba(201, 207, 234, 0.35); display: none; }
+  :global(html.js) .mine { display: block; }
+  .mine h3 { font-size: 1.5rem; letter-spacing: -0.025em; }
+  .mine .empty { margin-top: 10px; color: var(--light-soft); font-size: 1rem; }
+  .mine .empty[hidden] { display: none; }
+  .clear { margin-top: 16px; min-height: 44px; padding: 8px 16px; border: 1.5px solid var(--light-soft); border-radius: 2px; background: transparent; font: 700 0.875rem var(--display); color: var(--offwhite); }
+  .clear[hidden] { display: none; }
+
+  .board { background: var(--offwhite); color: var(--navy); padding: 28px clamp(18px, 3vw, 34px) 12px; --focus: var(--ruby); }
+  .board h3 { font-size: 1.9rem; letter-spacing: -0.03em; }
+  .board ul { margin-top: 10px; }
+  .board li { border-bottom: 1.5px solid rgba(11, 16, 51, 0.12); }
+  .ticket {
+    width: 100%; display: flex; align-items: baseline; gap: 10px; padding: 15px 0; min-height: 52px;
+    background: transparent; border: 0; text-align: left; font: 700 clamp(1rem, 1.6vw, 1.25rem)/1.2 var(--display); letter-spacing: -0.01em;
+    transition: color 0.2s;
+  }
+  .ticket i { flex: 1; min-width: 16px; border-bottom: 3px dotted rgba(11, 16, 51, 0.35); transform: translateY(-4px); }
+  .ticket b { font-size: 1.8rem; font-weight: 800; letter-spacing: -0.03em; }
+  .ticket:hover { color: var(--ruby); }
+  .ctas { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 22px; }
+  .ctas .btn { font-size: 0.95rem; padding: 13px 18px; }
+
+  @media (min-width: 900px) {
+    .prog { grid-template-columns: 1.05fr 1fr; gap: 64px; align-items: start; }
+    .buy { position: sticky; top: calc(var(--chrome-h) + 20px); }
+    .tl li { grid-template-columns: 70px 1fr auto; }
+  }
+  @media (min-width: 1100px) {
+    .decor {
+      display: block; position: absolute; right: clamp(24px, 3.6vw, 60px); top: clamp(150px, 13vw, 200px);
+      width: clamp(230px, 24vw, 330px); height: auto; z-index: 1;
+    }
+    .festival .wrap { position: relative; z-index: 2; }
+  }
+  @media (prefers-reduced-motion: no-preference) and (min-width: 1100px) {
+    .kite { transform-box: fill-box; transform-origin: 50% 20%; animation: sway 8s ease-in-out infinite alternate; }
+    @keyframes sway { from { transform: rotate(-3deg); } to { transform: rotate(3deg); } }
+  }
+</style>

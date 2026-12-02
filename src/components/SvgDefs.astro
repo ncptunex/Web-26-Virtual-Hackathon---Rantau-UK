@@ -1,0 +1,66 @@
+---
+// Shared SVG library: wau bulan, kampung house, terrace roofs, songket patterns.
+// Rendered once; every other SVG references it with <use href="#id">.
+const SIL =
+  'M200 18C212 30 222 46 222 66C222 80 223 88 226 94C262 80 340 92 392 116C388 140 366 186 332 198C306 208 262 208 244 220C290 232 314 292 296 330C280 358 236 378 200 380C164 378 120 358 104 330C86 292 110 232 156 220C138 208 94 208 68 198C34 186 12 140 8 116C60 92 138 80 174 94C177 88 178 80 178 66C178 46 188 30 200 18Z';
+---
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <clipPath id="sil"><path d={SIL}></path></clipPath>
+    <!-- pucuk rebung (bamboo shoot) songket border -->
+    <pattern id="rebung" width="20" height="26" patternUnits="userSpaceOnUse">
+      <path d="M10 2L18 24H2Z" fill="#F5F6FA" opacity=".5"></path>
+      <path d="M10 10L14 22H6Z" fill="#B4182D"></path>
+    </pattern>
+    <!-- belah ketupat lattice -->
+    <pattern id="lattice" width="26" height="26" patternUnits="userSpaceOnUse">
+      <path d="M13 1.5L24.5 13L13 24.5L1.5 13Z" fill="none" stroke="#F5C400" stroke-width="1.3" opacity=".55"></path>
+    </pattern>
+    <pattern id="lattice-sm" width="14" height="14" patternUnits="userSpaceOnUse">
+      <path d="M7 1L13 7L7 13L1 7Z" fill="none" stroke="#F5C400" stroke-width=".9" opacity=".5"></path>
+    </pattern>
+
+    <symbol id="wau-body" viewBox="0 0 400 400">
+      <g clip-path="url(#sil)">
+        <rect width="400" height="400" fill="#F5C400"></rect>
+        <path d="M0 60H152V222H0ZM248 60H400V222H248Z" fill="#B4182D"></path>
+        <path d="M0 60H152V222H0ZM248 60H400V222H248Z" fill="url(#rebung)"></path>
+        <path d="M150 0H250V98H150Z" fill="#0B1033"></path>
+        <path d="M0 224H400V400H0Z" fill="#0B1033"></path>
+        <path d="M0 224H400V400H0Z" fill="url(#lattice)"></path>
+        <path d={SIL} transform="translate(200 200) scale(.93) translate(-200 -200)" fill="none" stroke="#F5C400" stroke-width="2" opacity=".95"></path>
+        <path d="M8 116Q200 172 392 116" fill="none" stroke="#0B1033" stroke-width="2.6" opacity=".6"></path>
+        <path d="M200 98V222" stroke="#0B1033" stroke-width="2.6" opacity=".6"></path>
+        <path d="M200 46l12 14-12 14-12-14z" fill="#F5C400"></path>
+        <g fill="#0B1033"><path d="M200 116l11 12-11 12-11-12z"></path><path d="M200 152l11 12-11 12-11-12z"></path><path d="M200 188l9 10-9 10-9-10z"></path></g>
+        <path d="M200 238l8 9-8 9-8-9z" fill="#F5C400"></path>
+        <!-- bulan: the crescent, horns up -->
+        <path d="M160.2 266.6A52 52 0 1 0 239.8 266.6A44.3 44.3 0 1 1 160.2 266.6Z" fill="#F5C400"></path>
+      </g>
+      <path d={SIL} fill="none" style="stroke:var(--wau-line,#0B1033)" stroke-width="4" stroke-linejoin="round"></path>
+    </symbol>
+
+    <symbol id="wau" viewBox="0 0 400 600">
+      <path d="M200 380C176 420 226 452 200 494C180 528 216 556 200 592" fill="none" stroke="#B4182D" stroke-width="7" stroke-linecap="round"></path>
+      <g fill="#F5C400" style="stroke:var(--wau-line,#0B1033)" stroke-width="2.2" stroke-linejoin="round">
+        <path d="M209 438l10 12-10 12-10-12z"></path><path d="M197 504l10 12-10 12-10-12z"></path><path d="M207 562l8 10-8 10-8-10z"></path>
+      </g>
+      <use href="#wau-body" width="400" height="400"></use>
+    </symbol>
+
+    <!-- rumah kampung roofline -->
+    <symbol id="rumah" viewBox="0 0 240 150">
+      <path d="M0 72Q40 66 76 36L120 8L164 36Q200 66 240 72L226 82H14Z"></path>
+      <path d="M119 0H121V10H119Z"></path>
+      <path d="M46 84H194V120H46Z"></path>
+      <path d="M58 120H64V150H58ZM117 120H123V150H117ZM176 120H182V150H176Z"></path>
+    </symbol>
+
+    <!-- UK terrace roofs with chimneys -->
+    <symbol id="terrace" viewBox="0 0 260 110">
+      <path d="M0 110V56L30 30L60 56V110ZM64 110V50L98 22L132 50V110ZM136 110V58L164 34L192 58V110ZM196 110V52L228 26L260 52V110Z"></path>
+      <path d="M12 30V14H20V34ZM82 24V6H92V26ZM146 40V22H154V44ZM212 30V12H220V32Z"></path>
+    </symbol>
+  </defs>
+</svg>

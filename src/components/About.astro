@@ -1,0 +1,77 @@
+---
+import { content, countSpec } from '../data/content';
+const { about } = content;
+const meaning = about.name_meaning.replace(/'(merantau|Anak rantau)'/g, `'<b lang="ms">$1</b>'`);
+---
+
+<section class="about section light" data-theme="light" aria-labelledby="about-title">
+  <i class="thread" aria-hidden="true"></i>
+  <div class="wrap">
+    <h2 id="about-title" class="sr-only">About {about.name}</h2>
+    <div class="top">
+      <p class="meaning" set:html={meaning} />
+      <div class="side">
+        <p>{about.description}</p>
+        <p class="based">Based in {about.based_in}.</p>
+      </div>
+    </div>
+
+    <ul class="ledger" aria-label="Rantau UK in numbers">
+      {about.key_facts.map((f) => {
+        const spec = countSpec(f.value);
+        return (
+          <li>
+            <b data-count={spec?.n} data-suffix={spec?.suffix}>{f.value}</b>
+            <span>{f.label}</span>
+          </li>
+        );
+      })}
+    </ul>
+
+    <ul class="chapters" aria-label="Regional chapters">
+      {about.chapters.map((c) => <li>{c}</li>)}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .about { background: var(--sky); padding-bottom: calc(var(--sec-y) * 0.9); }
+  .top { display: grid; gap: 36px; }
+  .meaning {
+    font: 600 clamp(1.7rem, 4.4vw, 2.75rem)/1.12 var(--display); letter-spacing: -0.025em; max-width: 24ch;
+    text-wrap: balance;
+  }
+  .meaning :global(b) { font-weight: 800; color: var(--ruby); }
+  .side p { font-size: 1.0625rem; }
+  .based { margin-top: 14px; font: 600 0.9375rem/1.4 var(--display); color: var(--ink-soft); }
+
+  .ledger { display: grid; grid-template-columns: repeat(2, 1fr); gap: 36px 24px; margin-top: clamp(56px, 8vw, 84px); }
+  .ledger li { font-family: var(--display); }
+  .ledger b {
+    display: block; font-size: clamp(3.2rem, 11vw, 5.75rem); font-weight: 800; letter-spacing: -0.045em; line-height: 0.9;
+    font-variant-numeric: tabular-nums;
+  }
+  .ledger span { display: block; margin-top: 8px; font-weight: 600; font-size: 1rem; color: var(--ink-soft); }
+
+  .chapters {
+    display: flex; flex-wrap: wrap; gap: 10px 36px; margin-top: clamp(48px, 7vw, 70px);
+    font: 700 1.1rem/1.2 var(--display); letter-spacing: -0.015em;
+  }
+  .chapters li { position: relative; }
+  .chapters li:not(:last-child)::after {
+    content: ''; position: absolute; right: -22px; top: 50%; width: 7px; height: 7px;
+    background: var(--ruby); transform: translateY(-50%) rotate(45deg);
+  }
+
+  @media (min-width: 900px) {
+    .top { grid-template-columns: 8fr 4fr; gap: 56px; align-items: end; }
+    .meaning { max-width: none; }
+    .ledger b { font-size: clamp(3rem, 6.4vw, 5.75rem); }
+    .ledger { grid-template-columns: repeat(5, auto); justify-content: space-between; align-items: end; }
+    .ledger li:nth-child(2) { transform: translateY(-34px); }
+    .ledger li:nth-child(3) { transform: translateY(12px); }
+    .ledger li:nth-child(4) { transform: translateY(-52px); }
+    .ledger li:nth-child(5) { transform: translateY(-8px); }
+    .chapters { font-size: 1.3rem; }
+  }
+</style>

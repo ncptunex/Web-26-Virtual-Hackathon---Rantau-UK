@@ -1,0 +1,56 @@
+---
+import { content, DEMO_LABEL } from '../data/content';
+const { contact, footer } = content;
+const social = Object.entries(contact.social).filter(([k]) => !k.startsWith('_'));
+const label: Record<string, string> = { instagram: 'Instagram', tiktok: 'TikTok', facebook: 'Facebook', linkedin: 'LinkedIn' };
+---
+
+<footer class="foot section dark" data-theme="dark">
+  <div class="wrap">
+    <div class="grid">
+      <div class="word">
+        <p class="big" aria-label={content.about.name}>Rantau <i>UK</i></p>
+        <p class="tag">{content.about.tagline}</p>
+      </div>
+      <div>
+        <h3>Contact</h3>
+        <ul>
+          <li>{contact.email}</li>
+          <li>{contact.festival_email}</li>
+          <li>Helpline: {contact.helpline}</li>
+          <li>{contact.address}</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Social</h3>
+        <ul>
+          {social.map(([k, v]) => <li><a href="#">{label[k] ?? k}: {v}</a></li>)}
+        </ul>
+      </div>
+    </div>
+    <div class="legal">
+      <p>{footer.text}</p>
+      <p class="demo"><i aria-hidden="true"></i>{DEMO_LABEL}</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .foot { background: var(--night); padding-top: clamp(40px, 6vw, 72px); padding-bottom: 28px; }
+  .grid { display: grid; gap: 40px; padding-top: 40px; border-top: 1.5px solid rgba(201, 207, 234, 0.35); }
+  .big { font: 800 clamp(3.4rem, 14vw, 6rem)/0.9 var(--display); letter-spacing: -0.05em; }
+  .big i { font-style: normal; color: var(--yellow); }
+  .tag { margin-top: 14px; font-size: 1.1875rem; color: var(--offwhite); }
+  h3 { font: 800 0.9375rem/1 var(--display); letter-spacing: 0; margin-bottom: 12px; }
+  li { font-size: 1rem; line-height: 1.7; color: var(--light-soft); text-wrap: pretty; }
+  li a { text-decoration: none; display: inline-block; padding: 2px 0; }
+  li a:hover { color: var(--yellow); text-decoration: underline; text-underline-offset: 3px; }
+  .legal { margin-top: 48px; padding-top: 18px; border-top: 1.5px solid rgba(201, 207, 234, 0.2); display: grid; gap: 10px; font: 600 0.8125rem/1.5 var(--display); color: var(--light-soft); }
+  .legal p { max-width: none; }
+  .demo { display: flex; align-items: center; gap: 10px; color: var(--offwhite); }
+  .demo i { width: 7px; height: 7px; background: var(--yellow); transform: rotate(45deg); }
+  @media (min-width: 900px) {
+    .grid { grid-template-columns: 1.3fr 1fr 1fr; gap: 48px; }
+    .legal { grid-template-columns: 1fr auto; align-items: center; }
+  }
+</style>

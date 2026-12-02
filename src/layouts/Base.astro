@@ -1,0 +1,68 @@
+---
+import '../styles/global.css';
+import SvgDefs from '../components/SvgDefs.astro';
+import Header from '../components/Header.astro';
+import MockDialog from '../components/MockDialog.astro';
+
+interface Props {
+  title: string;
+  description: string;
+}
+const { title, description } = Astro.props;
+const canonical = new URL('/', Astro.site ?? 'https://rantau-uk.vercel.app').href;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#0B1033" />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/literata-400-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL('/og.png', canonical).href} />
+    <meta property="og:image:alt" content="A wau bulan kite and the words Far from home, close at heart." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script is:inline>document.documentElement.classList.add('js');</script>
+  </head>
+  <body id="top">
+    <a class="skip" href="#main">Skip to main content</a>
+    <SvgDefs />
+    <Header />
+    <div class="marker" aria-hidden="true">
+      <svg viewBox="0 0 400 600"><use href="#wau" width="400" height="600"></use></svg>
+    </div>
+    <main id="main">
+      <slot />
+    </main>
+    <MockDialog />
+    <script>
+      import '../scripts/main.ts';
+    </script>
+  </body>
+</html>
+
+<style is:global>
+  /* the small wau that rides the string while you scroll (hidden until the hero has gone) */
+  .marker {
+    position: fixed; z-index: 40;
+    left: calc(var(--rail-x) - 15px); top: calc(var(--chrome-h) + 14px);
+    width: 30px; height: 45px; pointer-events: none;
+    opacity: 0;
+    transform: translate3d(0, calc(var(--p, 0) * (100svh - var(--chrome-h) - 130px)), 0)
+      rotate(calc(sin(var(--p, 0) * 140) * 8deg));
+    --wau-line: var(--navy);
+  }
+  .marker svg { width: 100%; height: 100%; }
+  html.js .marker { opacity: clamp(0, calc(var(--hp, 0) * 4 - 2), 1); }
+  html.js .marker[data-dark] { --wau-line: var(--yellow); }
+  @media (prefers-reduced-motion: reduce) { .marker { display: none; } }
+</style>

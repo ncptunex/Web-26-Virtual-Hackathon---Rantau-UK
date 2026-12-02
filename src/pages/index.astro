@@ -1,0 +1,32 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import About from '../components/About.astro';
+import Seam from '../components/Seam.astro';
+import History from '../components/History.astro';
+import Vision from '../components/Vision.astro';
+import Committee from '../components/Committee.astro';
+import Festival from '../components/Festival.astro';
+import GetInvolved from '../components/GetInvolved.astro';
+import Footer from '../components/Footer.astro';
+import { content } from '../data/content';
+
+const { about } = content;
+---
+
+<Base title={`${about.name} — ${about.full_name}`} description={`${about.tagline} ${about.summary}`}>
+  <div id="about">
+    <Hero />
+    <About />
+  </div>
+  <Seam id="s1" from="var(--sky)" to="var(--gold)" kind="terrace" thread={['#b4182d', '#b4182d']} swing="to-center" />
+  <History />
+  <Seam id="s2" from="var(--gold)" mid="var(--amber)" to="var(--sunset)" kind="sun" thread={['#b4182d', '#f5c400']} swing="to-left" />
+  <Vision />
+  <Seam id="s3" from="var(--sunset)" mid="var(--plum)" to="var(--dusk)" kind="lanterns" thread={['#f5c400', '#f5c400']} />
+  <Committee />
+  <Seam id="s4" from="var(--dusk)" to="var(--night)" thread={['#f5c400', '#f5c400']} />
+  <Festival />
+  <GetInvolved />
+  <Footer />
+</Base>
